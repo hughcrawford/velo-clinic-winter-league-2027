@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velo Clinic Winter Parkrun League 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Barlow Condensed (Heavy Italic for Flyer Display Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Barlow Condensed"', 'sans-serif'],
+                    },
+                    colors: {
+                        velo: {
+                            dark: '#0E1013',
+                            card: '#16191E',
+                            surface: '#1E2229',
+                            lime: '#C6FF00',
+                            limeHover: '#B2E600',
+                            pink: '#FF007F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for dark athletic theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E1013;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2F38;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C6FF00;
+        }
+    </style>
+</head>
+<body class="bg-velo-dark text-white font-sans antialiased min-h-screen flex flex-col selection:bg-velo-lime selection:text-velo-dark">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Hero Section Matching Velo Clinic Flyer -->
+    <header class="relative overflow-hidden bg-[#0E1013] border-b border-white/10">
+        <!-- Atmospheric Sunrise & Frosted Trail Glow + Dynamic Flyer Corner Accents -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <!-- Warm Sunrise Glow on Right (mimicking the two runners at sunrise) -->
+            <div class="absolute -right-20 top-0 w-[480px] h-[480px] rounded-full bg-gradient-to-tr from-amber-500/20 via-orange-400/15 to-transparent blur-3xl"></div>
+            <div class="absolute left-1/4 -top-24 w-[400px] h-[400px] rounded-full bg-velo-lime/10 blur-3xl"></div>
+            
+            <!-- Top-Left Neon Lime & Magenta Diagonal Flyer Slash -->
+            <svg class="absolute top-0 left-0 w-64 sm:w-96 h-40" viewBox="0 0 400 160" fill="none" preserveAspectRatio="none">
+                <polygon points="0,0 135,0 0,68" fill="#C6FF00"/>
+                <polygon points="135,0 165,0 0,84 0,68" fill="#FF007F"/>
+                <polygon points="0,96 75,66 0,112" fill="#C6FF00"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-12 sm:pb-12 relative z-10">
+            <!-- Top Brand Bar: Custom Velo Clinic SVG Logo + Quick Actions -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <!-- Velo Clinic Monogram Logo Recreation -->
+                <div class="flex items-center gap-3 select-none">
+                    <svg class="w-36 sm:w-44 h-auto" viewBox="0 0 220 82" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Velo Clinic Logo">
+                        <!-- Subtle Magenta Arc behind Logo -->
+                        <path d="M126 12 C 148 16, 160 32, 158 50" stroke="#FF007F" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- White 'C' Circle Ring -->
+                        <path d="M98 34 A 24 24 0 1 0 102 64" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+                        <!-- White Left Stroke of 'V' -->
+                        <path d="M44 12 L 73 62" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Neon Lime Right Stroke of 'V' -->
+                        <path d="M73 62 L 104 12" stroke="#C6FF00" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- ELO in Neon Lime -->
+                        <text x="108" y="34" fill="#C6FF00" font-family="Inter, sans-serif" font-weight="700" font-size="23" letter-spacing="1.5">ELO</text>
+                        <!-- LINIC in Crisp White -->
+                        <text x="108" y="61" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="23" letter-spacing="1.5">LINIC</text>
+                    </svg>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <button onclick="toggleCourseFactorPanel()" id="factor-toggle-btn" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-velo-surface hover:bg-white/10 text-slate-200 border border-white/15 font-semibold text-xs transition-all cursor-pointer" title="Adjust course difficulty multipliers">
+                        <i data-lucide="sliders" class="w-4 h-4 text-velo-pink"></i>
+                        <span>Course Difficulty Factors</span>
+                    </button>
+                    <button onclick="toggleDemoData()" id="demo-toggle-btn" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-velo-surface hover:bg-white/10 text-slate-200 border border-white/15 font-semibold text-xs transition-all cursor-pointer" title="Switch between sample mid-season standings and a clean pre-season slate">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-velo-lime"></i>
+                        <span id="demo-toggle-label">Mode: Sample Season (4/6)</span>
+                    </button>
+                    <button onclick="openModal()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-velo-lime hover:bg-velo-limeHover active:scale-[0.99] text-velo-dark font-extrabold text-sm shadow-lg shadow-velo-lime/20 transition-all cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4 stroke-[2.5]"></i>
+                        Log / Update Result
+                    </button>
+                </div>
+            </div>
+
+            <!-- Centered Flyer Headline Block -->
+            <div class="text-center max-w-4xl mx-auto space-y-3">
+                <!-- Subtitle with Neon Lime Flanking Bars -->
+                <div class="inline-flex items-center justify-center gap-3 sm:gap-4">
+                    <span class="w-8 sm:w-12 h-1 bg-velo-lime rounded-full"></span>
+                    <span class="font-display italic font-extrabold text-xl sm:text-2xl tracking-wider uppercase text-white">
+                        VELO CLINIC
+                    </span>
+                    <span class="w-8 sm:w-12 h-1 bg-velo-lime rounded-full"></span>
+                </div>
+
+                <!-- Main Poster Title -->
+                <h1 class="font-display italic font-black uppercase text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[0.95] text-white drop-shadow-sm">
+                    WINTER PARKRUN<br class="sm:hidden"> LEAGUE <span class="text-velo-lime">2027</span>
+                </h1>
+
+                <!-- Magenta Tapered Underline Swoosh -->
+                <div class="flex justify-center pt-1">
+                    <svg class="w-64 sm:w-96 h-3" viewBox="0 0 400 12" fill="none">
+                        <path d="M5 9 Q 200 1 395 9 Q 200 6 5 9 Z" fill="#FF007F"/>
+                    </svg>
+                </div>
+
+                <!-- 3 Pillars: Run • Volunteer • Support -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 pt-1 text-base sm:text-xl font-bold italic tracking-wide text-white">
+                    <span>Run</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-velo-lime inline-block"></span>
+                    <span>Volunteer</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-velo-lime inline-block"></span>
+                    <span>Support</span>
+                </div>
+
+                <p class="text-slate-400 text-xs sm:text-sm max-w-2xl mx-auto pt-1">
+                    Rewarding personal improvement &amp; club spirit across 6 Saturday fixtures. Course-adjusted times, <strong class="text-velo-lime font-semibold">Best 3 + Half 4th</strong> scoring, <strong class="text-white font-semibold">3 runs</strong> to qualify for the title, and <strong class="text-velo-pink font-semibold">&#127183; The Wicked Wango Card</strong>!
+                </p>
+            </div>
+
+            <!-- League Overview Stat Pills -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8">
+                <div class="bg-velo-card/90 border border-white/10 rounded-2xl p-4">
+                    <div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Fixtures Completed</div>
+                    <div class="text-2xl font-display italic font-extrabold text-white mt-0.5" id="stat-events-completed">0 / 6</div>
+                </div>
+                <div class="bg-velo-card/90 border border-white/10 rounded-2xl p-4">
+                    <div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Club Athletes</div>
+                    <div class="text-2xl font-display italic font-extrabold text-velo-lime mt-0.5" id="stat-total-runners">0</div>
+                </div>
+                <div class="bg-velo-card/90 border border-white/10 rounded-2xl p-4">
+                    <div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Next Fixture</div>
+                    <div class="text-base sm:text-lg font-extrabold text-white mt-1 truncate" id="stat-next-fixture">9 Jan – Greenham</div>
+                </div>
+                <div class="bg-velo-card/90 border border-white/10 rounded-2xl p-4">
+                    <div class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Title Leader (3+ Runs)</div>
+                    <div class="text-base sm:text-lg font-extrabold text-velo-lime mt-1 truncate" id="stat-current-leader">-</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
+
+        <!-- Collapsible Course Difficulty Factor Drawer -->
+        <section id="course-factor-panel" class="hidden bg-velo-card rounded-3xl border border-velo-pink/50 p-5 sm:p-6 shadow-2xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
+                <div>
+                    <h2 class="font-display italic font-black uppercase text-xl sm:text-2xl text-white flex items-center gap-2">
+                        <i data-lucide="sliders" class="w-5 h-5 text-velo-pink"></i>
+                        Course Difficulty Adjustment Factors
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Multipliers normalize hilly/trail courses to a flat standard parkrun (<code class="text-velo-lime">Adjusted = Actual &times; Factor</code>). Lower numbers = tougher course (e.g. <strong class="text-white">0.945</strong> for hilly Church Mead).
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetCourseFactors()" class="px-3 py-1.5 rounded-xl bg-velo-dark hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-300 cursor-pointer">
+                        Reset Defaults
+                    </button>
+                    <button onclick="toggleCourseFactorPanel()" class="px-3 py-1.5 rounded-xl bg-velo-pink text-white text-xs font-extrabold cursor-pointer">
+                        Done
+                    </button>
+                </div>
+            </div>
+            <div id="course-factors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Section 1: Flyer-Styled 6-Event Calendar Box -->
+        <section aria-labelledby="schedule-heading" class="relative pt-5">
+            <!-- Overlapping Neon Lime "CALENDAR" Tab Badge (Matching Flyer) -->
+            <div class="flex justify-center -mb-5 relative z-20">
+                <div class="inline-flex items-center gap-2.5 px-7 py-2 rounded-xl bg-velo-lime text-velo-dark font-display italic font-black text-2xl sm:text-3xl uppercase tracking-wider shadow-lg shadow-velo-lime/15">
+                    <i data-lucide="calendar-days" class="w-6 h-6 stroke-[2.5]"></i>
+                    <span id="schedule-heading">CALENDAR</span>
+                </div>
+            </div>
+
+            <!-- Neon-Lime Bordered Calendar Container -->
+            <div class="rounded-3xl border-2 border-velo-lime bg-velo-card/95 p-5 sm:p-8 pt-9 sm:pt-10 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-5 border-b border-white/10 text-xs text-slate-400">
+                    <span>Click any fixture card to log times or toggle event status (Upcoming &rarr; Next &rarr; Completed).</span>
+                    <div class="flex flex-wrap items-center gap-3 font-semibold">
+                        <span class="inline-flex items-center gap-1.5 text-velo-lime">
+                            <span class="w-2 h-2 rounded-full bg-velo-lime"></span> Completed
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-velo-pink">
+                            <span class="w-2 h-2 rounded-full bg-velo-pink animate-pulse"></span> Next Fixture
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-slate-400">
+                            <span class="w-2 h-2 rounded-full bg-slate-500"></span> Upcoming
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 6-Event Grid -->
+                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive League Leaderboard -->
+        <section aria-labelledby="leaderboard-heading" class="bg-velo-card rounded-3xl shadow-xl border border-white/10 overflow-hidden">
+            <!-- Leaderboard Header & Controls -->
+            <div class="p-5 sm:p-6 border-b border-white/10 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 id="leaderboard-heading" class="font-display italic font-black uppercase text-2xl sm:text-3xl tracking-wide text-white flex items-center gap-2.5">
+                            <i data-lucide="trophy" class="w-6 h-6 text-velo-lime"></i>
+                            2027 League Standings
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
+                            <span class="font-bold text-velo-lime">Top 3</span> count 100%, <span class="font-bold text-amber-300">4th best</span> counts 50%, <span class="font-bold text-velo-pink">&#127183; Wango +5</span> for all 6 events. <span class="underline decoration-white/30">3+ runs required for overall title.</span>
+                        </p>
+                    </div>
+                    <button onclick="openModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-velo-lime hover:bg-velo-limeHover text-velo-dark font-extrabold text-sm transition-colors shadow-sm cursor-pointer shrink-0">
+                        <i data-lucide="edit-3" class="w-4 h-4 stroke-[2.5]"></i>
+                        Add Result
+                    </button>
+                </div>
+
+                <!-- Filters, Search, and Display Mode Toggle -->
+                <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pt-2">
+                    <!-- Search Input -->
+                    <div class="relative flex-grow max-w-md">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input
+                            type="text"
+                            id="search-input"
+                            placeholder="Search athlete by name..."
+                            class="w-full pl-10 pr-4 py-2.5 text-sm bg-velo-dark border border-white/15 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-velo-lime transition-all"
+                        />
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <!-- Category Filter -->
+                        <div class="flex items-center bg-velo-dark p-1 rounded-xl border border-white/10">
+                            <button onclick="setCategoryFilter('ALL')" id="filter-ALL" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-velo-lime text-velo-dark cursor-pointer">All</button>
+                            <button onclick="setCategoryFilter('F')" id="filter-F" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">Female</button>
+                            <button onclick="setCategoryFilter('M')" id="filter-M" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">Male</button>
+                        </div>
+
+                        <!-- Sort Dropdown -->
+                        <select id="sort-select" onchange="handleSortChange(this.value)" class="px-3 py-2 text-xs font-semibold bg-velo-dark border border-white/15 rounded-xl text-slate-200 focus:outline-none focus:ring-2 focus:ring-velo-lime cursor-pointer">
+                            <option value="titleStandings">Sort: Title Standings (3+ Runs First)</option>
+                            <option value="rawPoints">Sort: Raw League Points (All)</option>
+                            <option value="runs">Sort: Runs Completed</option>
+                            <option value="benchmark">Sort: Fastest Adjusted Benchmark</option>
+                            <option value="name">Sort: Athlete Name (A-Z)</option>
+                        </select>
+
+                        <!-- Cell Display Toggle (Points vs Adjusted Times) -->
+                        <div class="flex items-center bg-velo-dark p-1 rounded-xl border border-white/10" title="Switch event column view">
+                            <button onclick="setDisplayMode('both')" id="mode-both" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-velo-lime text-velo-dark cursor-pointer">Pts + Adj</button>
+                            <button onclick="setDisplayMode('points')" id="mode-points" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">Points</button>
+                            <button onclick="setDisplayMode('time')" id="mode-time" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer">Adj / Raw</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Table Wrapper -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-velo-dark/90 border-b border-white/10 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            <th class="py-3.5 pl-5 pr-2 w-14">Rank</th>
+                            <th class="py-3.5 px-3 min-w-[205px]">Athlete &amp; Benchmark</th>
+                            <th class="py-3.5 px-2 text-center min-w-[92px]" id="th-ev-1">E1</th>
+                            <th class="py-3.5 px-2 text-center min-w-[92px]" id="th-ev-2">E2</th>
+                            <th class="py-3.5 px-2 text-center min-w-[92px]" id="th-ev-3">E3</th>
+                            <th class="py-3.5 px-2 text-center min-w-[92px]" id="th-ev-4">E4</th>
+                            <th class="py-3.5 px-2 text-center min-w-[92px]" id="th-ev-5">E5</th>
+                            <th class="py-3.5 px-2 text-center min-w-[92px]" id="th-ev-6">E6</th>
+                            <th class="py-3.5 px-3 text-center">Runs / Att</th>
+                            <th class="py-3.5 px-3 text-right">Wango</th>
+                            <th class="py-3.5 pl-3 pr-5 text-right text-velo-lime bg-velo-lime/10">League Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body" class="divide-y divide-white/5 text-sm">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden py-12 px-4 text-center">
+                <div class="w-12 h-12 rounded-full bg-velo-surface text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <i data-lucide="user-x" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">No matching athletes found</h3>
+                <p class="text-sm text-slate-400 mt-1">Clear your search filter or click "Add Result" to log a parkrun time.</p>
+            </div>
+
+            <!-- Table Footer Legend -->
+            <div class="px-5 py-3.5 bg-velo-dark/70 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-velo-lime/20 border border-velo-lime/60 inline-block"></span>
+                        Top 3 (100% pts)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-amber-400/20 border border-amber-400/60 inline-block"></span>
+                        4th Best (50% pts)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded bg-white/5 border border-white/10 inline-block"></span>
+                        Dropped (5th/6th)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-velo-pink/20 text-velo-pink border border-velo-pink/40 font-bold text-[10px]">+10% IMP</span>
+                        Biggest % Improver (+10 pts)
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <span class="px-1.5 py-0.5 rounded bg-velo-lime/20 text-velo-lime border border-velo-lime/40 font-bold text-[10px]">SB +5</span>
+                        Season's Best (+5 pts)
+                    </span>
+                </div>
+                <div>Click any cell to log or edit an athlete's round.</div>
+            </div>
+        </section>
+
+        <!-- Section 3: How It Works (Exact Team Rules) -->
+        <section id="scoring-rules" aria-labelledby="scoring-heading" class="bg-velo-card rounded-3xl border border-white/10 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/10 pb-5">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-velo-lime/15 border border-velo-lime/40 text-velo-lime text-xs font-extrabold uppercase tracking-wider">
+                        Official 2027 League Rules
+                    </div>
+                    <h2 id="scoring-heading" class="font-display italic font-black uppercase text-3xl sm:text-4xl text-white">
+                        How It Works &#127939;
+                    </h2>
+                    <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">
+                        The league rewards <strong class="text-white">personal improvement and participation</strong>, not outright speed. Times are adjusted to account for the difficulty of each course, so everyone has a chance of winning.
+                    </p>
+                </div>
+                <div class="text-xs font-bold italic text-velo-lime shrink-0">
+                    Simple, inclusive and something for everyone!
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Card 1: Points Breakdown -->
+                <div class="p-5 rounded-2xl bg-velo-dark border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-velo-lime">Round Points</span>
+                        <span class="px-2 py-0.5 rounded-md bg-velo-lime/15 text-velo-lime font-mono text-xs font-bold">10 / +5 / +10</span>
+                    </div>
+                    <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+                        <li class="flex items-start gap-2">
+                            <span class="font-extrabold text-velo-lime shrink-0">&bull; 10 pts</span>
+                            <span>For attending &mdash; <strong class="text-white">running, volunteering or spectating</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="font-extrabold text-velo-lime shrink-0">&bull; +5 pts</span>
+                            <span>Bonus for a <strong class="text-white">new course-adjusted season's best</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="font-extrabold text-velo-pink shrink-0">&bull; +10 pts</span>
+                            <span>Bonus for the runner making the <strong class="text-white">biggest % improvement</strong> at each round.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Starting Benchmark & Course Adjustment -->
+                <div class="p-5 rounded-2xl bg-velo-dark border border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-velo-lime">Starting Benchmark</span>
+                        <i data-lucide="gauge" class="w-4 h-4 text-velo-lime"></i>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Your starting benchmark is the <strong class="text-white">faster of your first league run or your best course-adjusted parkrun from the previous three months</strong>.
+                    </p>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Each course uses a difficulty multiplier (e.g. flat <strong class="text-slate-200">Dinton Pastures 0.995</strong> vs hilly <strong class="text-slate-200">Church Mead 0.945</strong>) so times compare fairly across venues.
+                    </p>
+                </div>
+
+                <!-- Card 3: Championship Counting & Wicked Wango Card -->
+                <div class="p-5 rounded-2xl bg-velo-dark border border-velo-pink/40 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-velo-pink">Standings &amp; Wango Card</span>
+                        <span class="text-base">&#127183;</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Your <strong class="text-velo-lime">best 3 rounds count in full</strong>, your <strong class="text-amber-300">4th-best counts at half points</strong>, and the remaining 2 are dropped. You must complete <strong class="text-white">at least 3 runs</strong> to qualify for the overall league title.
+                    </p>
+                    <div class="p-2.5 rounded-xl bg-velo-pink/15 border border-velo-pink/40 text-xs text-pink-100">
+                        <strong>&#127183; The Wicked Wango Card:</strong> An extra <strong class="text-velo-lime">+5 points</strong> for attending all six events, whether running, volunteering or supporting!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Flyer Bottom Banner: Coffee, Cake & Banter Encouraged -->
+    <footer class="relative overflow-hidden bg-[#0A0C0E] border-t border-white/10 mt-8">
+        <!-- Bottom-Right Neon Lime & Magenta Diagonal Flyer Slash -->
+        <svg class="absolute bottom-0 right-0 w-64 sm:w-96 h-24 pointer-events-none" viewBox="0 0 400 100" fill="none" preserveAspectRatio="none">
+            <polygon points="210,100 400,25 400,42 250,100" fill="#FF007F"/>
+            <polygon points="250,100 400,42 400,100" fill="#C6FF00"/>
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+            <!-- Flyer Community Tagline with Custom Neon-Lime Coffee Cup & Cake Icons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-center">
+                <!-- Neon Lime Steaming Coffee Cup SVG -->
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M16 12 C16 9, 18 8, 18 5"/>
+                    <path d="M22 12 C22 9, 24 8, 24 5"/>
+                    <path d="M28 12 C28 9, 30 8, 30 5"/>
+                    <path d="M10 18 H34 V28 C34 34.6 28.6 40 22 40 C15.4 40 10 34.6 10 28 V18 Z"/>
+                    <path d="M34 21 H38 C40.8 21 43 23.2 43 26 C43 28.8 40.8 31 38 31 H34"/>
+                    <path d="M8 42 H36"/>
+                </svg>
+
+                <div class="space-y-1">
+                    <p class="text-base sm:text-xl font-bold italic text-white tracking-wide">
+                        All abilities welcome <span class="text-velo-lime mx-1.5">&bull;</span> Coffee, cake &amp; banter encouraged
+                    </p>
+                    <!-- Magenta Tapered Accent Line -->
+                    <div class="flex justify-center">
+                        <svg class="w-64 sm:w-80 h-2.5" viewBox="0 0 320 10" fill="none">
+                            <path d="M4 7 Q 160 1 316 7 Q 160 5 4 7 Z" fill="#FF007F"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Neon Lime Cake Slice with Cherry SVG -->
+                <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" stroke="#C6FF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="25" cy="11" r="3.5"/>
+                    <path d="M27.5 8.5 Q31 6 33 8"/>
+                    <path d="M8 23 L22 13 L40 23 V39 H8 V23 Z"/>
+                    <path d="M8 23 H40"/>
+                    <path d="M8 31 H40"/>
+                </svg>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+                <div>Velo Clinic Winter Parkrun League 2027 &bull; 9:00 AM Saturday Starts</div>
+                <div>#DFYB &mdash; Don't Forget Your Parkrun Barcode!</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Log / Update Athlete Event Result -->
+    <div id="result-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-velo-card rounded-3xl shadow-2xl border-2 border-velo-lime max-w-lg w-full overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-velo-dark border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="timer" class="w-5 h-5 text-velo-lime"></i>
+                    <h3 class="font-display italic font-black uppercase text-xl tracking-wide text-white">Log / Update Result</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="result-form" onsubmit="handleFormSubmit(event)" class="p-6 space-y-5">
+                <!-- Athlete Selection or New Athlete -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">Velo Clinic Athlete</label>
+                        <button type="button" onclick="toggleNewRunnerMode()" id="toggle-runner-btn" class="text-xs font-bold text-velo-lime hover:underline cursor-pointer">
+                            + Add New Athlete
+                        </button>
+                    </div>
+
+                    <!-- Existing Athlete Dropdown -->
+                    <div id="existing-runner-group">
+                        <select id="modal-runner-select" onchange="syncModalFields()" class="w-full px-3.5 py-2.5 text-sm bg-velo-dark border border-white/15 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-velo-lime">
+                            <!-- Options populated dynamically -->
+                        </select>
+                    </div>
+
+                    <!-- New Athlete Inputs (hidden by default) -->
+                    <div id="new-runner-group" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="modal-new-name" placeholder="Full Name (e.g. Alex Carter)" class="sm:col-span-2 px-3.5 py-2.5 text-sm bg-velo-dark border border-white/15 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-velo-lime" />
+                        <select id="modal-new-cat" class="px-3 py-2.5 text-sm bg-velo-dark border border-white/15 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-velo-lime">
+                            <option value="F">Female (F)</option>
+                            <option value="M">Male (M)</option>
+                        </select>
+                    </div>
+
+                    <!-- Pre-League 3-Month Course-Adjusted Benchmark -->
+                    <div class="pt-1">
+                        <div class="flex items-center justify-between gap-2 bg-velo-dark/80 border border-white/10 rounded-xl px-3.5 py-2">
+                            <div>
+                                <label for="modal-pre-benchmark" class="block text-[11px] font-bold uppercase tracking-wider text-slate-300">
+                                    3-Month Pre-League Best <span class="text-slate-500 font-normal">(Course-Adj MM:SS)</span>
+                                </label>
+                                <span id="modal-active-benchmark-note" class="text-[11px] text-velo-lime">Starting benchmark: auto from 1st run</span>
+                            </div>
+                            <input
+                                type="text"
+                                id="modal-pre-benchmark"
+                                oninput="updateModalLivePreview()"
+                                placeholder="e.g. 22:10"
+                                class="w-24 px-2.5 py-1.5 text-xs font-mono text-right bg-velo-card border border-white/15 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-velo-lime"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fixture Selection -->
+                <div class="space-y-1.5">
+                    <label for="modal-event-select" class="block text-xs font-bold uppercase tracking-wider text-slate-300">2027 Calendar Fixture</label>
+                    <select id="modal-event-select" onchange="syncModalFields()" class="w-full px-3.5 py-2.5 text-sm bg-velo-dark border border-white/15 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-velo-lime">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+
+                <!-- Result Entry Mode -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-300">Attendance Type (10 Base Points)</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="setParticipationType('run')" id="ptype-run" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all bg-velo-lime border-velo-lime text-velo-dark cursor-pointer">
+                            Ran 5K
+                        </button>
+                        <button type="button" onclick="setParticipationType('vol')" id="ptype-vol" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-velo-dark border-white/15 text-slate-300 hover:border-white/30 cursor-pointer">
+                            Volunteered
+                        </button>
+                        <button type="button" onclick="setParticipationType('spec')" id="ptype-spec" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-velo-dark border-white/15 text-slate-300 hover:border-white/30 cursor-pointer">
+                            Spectated
+                        </button>
+                        <button type="button" onclick="setParticipationType('dns')" id="ptype-dns" class="py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-velo-dark border-white/15 text-slate-300 hover:border-white/30 cursor-pointer">
+                            Clear / Absent
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Finish Time & Live Course-Adjusted Preview -->
+                <div id="time-input-group" class="space-y-3 pt-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+                        <div class="space-y-1">
+                            <label for="modal-time" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Actual 5K Time (MM:SS)</label>
+                            <input
+                                type="text"
+                                id="modal-time"
+                                oninput="updateModalLivePreview()"
+                                placeholder="e.g. 23:45"
+                                class="w-full px-3.5 py-2.5 text-sm font-mono bg-velo-dark border border-white/15 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-velo-lime"
+                            />
+                        </div>
+                        <div class="p-3 rounded-xl bg-velo-dark border border-white/10 space-y-1">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Course-Adjusted Time</div>
+                            <div id="modal-live-adj" class="text-base font-mono font-extrabold text-velo-lime">--:--</div>
+                            <div id="modal-live-diff" class="text-[11px] text-slate-400">Enter time to preview % vs benchmark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Validation Error Banner -->
+                <div id="modal-error" class="hidden p-3 rounded-xl bg-velo-pink/15 border border-velo-pink/40 text-pink-200 text-xs font-semibold"></div>
+
+                <!-- Modal Actions -->
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/10 transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-velo-lime hover:bg-velo-limeHover text-velo-dark shadow-md shadow-velo-lime/20 transition-all cursor-pointer">
+                        Save Result
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. 6-EVENT SCHEDULE WITH COURSE DIFFICULTY MULTIPLIERS
+        // =========================================================================
+        const baseEvents = [
+            {
+                id: 1,
+                code: 'E1',
+                name: 'Event 1',
+                location: 'Greenham Common',
+                terrain: 'Newbury • Fast flat former airbase perimeter',
+                date: '9 January 2027',
+                shortDate: '9 Jan',
+                courseFactor: 0.990,
+                status: 'completed'
+            },
+            {
+                id: 2,
+                code: 'E2',
+                name: 'Event 2',
+                location: 'Basingstoke',
+                terrain: 'War Memorial Park • Undulating park paths',
+                date: '16 January 2027',
+                shortDate: '16 Jan',
+                courseFactor: 0.985,
+                status: 'completed'
+            },
+            {
+                id: 3,
+                code: 'E3',
+                name: 'Event 3',
+                location: 'Andover',
+                terrain: 'Charlton Lakes • Lakeside & grass loops',
+                date: '30 January 2027',
+                shortDate: '30 Jan',
+                courseFactor: 0.980,
+                status: 'completed'
+            },
+            {
+                id: 4,
+                code: 'E4',
+                name: 'Event 4',
+                location: 'Church Mead, Amersham',
+                terrain: 'Chiltern Hills • Steep trail climb & descent',
+                date: '13 February 2027',
+                shortDate: '13 Feb',
+                courseFactor: 0.945,
+                status: 'completed'
+            },
+            {
+                id: 5,
+                code: 'E5',
+                name: 'Event 5',
+                location: 'Dinton Pastures',
+                terrain: 'Wokingham • Flat lakeside gravel paths',
+                date: '6 March 2027',
+                shortDate: '6 Mar',
+                courseFactor: 0.995,
+                status: 'next'
+            },
+            {
+                id: 6,
+                code: 'E6',
+                name: 'Event 6',
+                location: 'Higginson, Marlow',
+                terrain: 'Thames Towpath • Flat riverside & park finale',
+                date: '13 March 2027',
+                shortDate: '13 Mar',
+                courseFactor: 0.985,
+                status: 'upcoming'
+            }
+        ];
+
+        // Sample Velo Clinic Athlete Roster (4 rounds completed so Best 3 + Half 4th, SBs, % Improvers & 3-Run Rule are visible)
+        const sampleRunnersData = [
+            {
+                id: 'r1',
+                name: 'Hannah Jenkins',
+                category: 'F',
+                preLeagueBest: '18:50',
+                results: {
+                    1: { type: 'run', time: '18:55' }, // Adj 18:44 -> new SB (+5) + biggest % improver R1 (+10) = 25
+                    2: { type: 'run', time: '18:52' }, // Adj 18:35 -> new SB (+5) = 15
+                    3: { type: 'vol' },                // Volunteer = 10
+                    4: { type: 'run', time: '19:35' }  // Adj 18:30 (hilly Church Mead!) -> new SB (+5) = 15
+                }
+            },
+            {
+                id: 'r2',
+                name: 'David Patel',
+                category: 'M',
+                preLeagueBest: '22:10',
+                results: {
+                    1: { type: 'run', time: '22:20' }, // Adj 22:07 -> new SB (+5) = 15
+                    2: { type: 'run', time: '21:55' }, // Adj 21:35 -> new SB (+5) + biggest % improver R2 (+10) = 25
+                    3: { type: 'run', time: '21:50' }, // Adj 21:24 -> new SB (+5) = 15
+                    4: { type: 'spec' }                // Spectated / supported = 10
+                }
+            },
+            {
+                id: 'r3',
+                name: 'Chloe Summers',
+                category: 'F',
+                preLeagueBest: '20:30',
+                results: {
+                    1: { type: 'run', time: '20:42' }, // Adj 20:30 -> matches benchmark = 10
+                    2: { type: 'vol' },                // Volunteer = 10
+                    3: { type: 'run', time: '20:20' }, // Adj 19:56 -> new SB (+5) + biggest % improver R3 (+10) = 25
+                    4: { type: 'run', time: '21:02' }  // Adj 19:53 -> new SB (+5) = 15
+                }
+            },
+            {
+                id: 'r4',
+                name: 'Gareth Evans',
+                category: 'M',
+                preLeagueBest: '25:00',
+                results: {
+                    1: { type: 'run', time: '25:15' }, // Adj 25:00 = 10
+                    2: { type: 'run', time: '25:05' }, // Adj 24:42 -> new SB (+5) = 15
+                    3: { type: 'run', time: '25:10' }, // Adj 24:40 -> new SB (+5) = 15
+                    4: { type: 'run', time: '25:25' }  // Adj 24:01 -> new SB (+5) + biggest % improver R4 (+10) = 25
+                }
+            },
+            {
+                id: 'r5',
+                name: 'Marcus Thorne',
+                category: 'M',
+                preLeagueBest: '18:05',
+                results: {
+                    1: { type: 'run', time: '18:12' }, // Adj 18:01 -> new SB (+5) = 15
+                    2: { type: 'run', time: '18:10' }, // Adj 17:54 -> new SB (+5) = 15
+                    3: { type: 'run', time: '18:22' }, // Adj 18:00 = 10
+                    4: { type: 'vol' }                 // Volunteer = 10
+                }
+            },
+            {
+                id: 'r6',
+                name: 'Sophie Whitaker',
+                category: 'F',
+                preLeagueBest: '23:15',
+                results: {
+                    1: { type: 'vol' },                // 10
+                    2: { type: 'run', time: '23:25' }, // Adj 23:04 -> new SB (+5) = 15
+                    3: { type: 'spec' },               // 10
+                    4: { type: 'run', time: '24:05' }  // Adj 22:46 -> new SB (+5) = 15 (Only 2 runs so far -> needs 1 more run for title!)
+                }
+            },
+            {
+                id: 'r7',
+                name: 'Liam O’Connor',
+                category: 'M',
+                preLeagueBest: '',
+                results: {
+                    1: { type: 'run', time: '19:20' }, // Sets starting benchmark 19:08 = 10
+                    2: { type: 'run', time: '19:15' }, // Adj 18:58 -> new SB (+5) = 15
+                    3: { type: 'run', time: '19:18' }, // Adj 18:55 -> new SB (+5) = 15
+                    4: { type: 'run', time: '19:55' }  // Adj 18:49 -> new SB (+5) = 15
+                }
+            },
+            {
+                id: 'r8',
+                name: 'Emma Lindqvist',
+                category: 'F',
+                preLeagueBest: '24:10',
+                results: {
+                    1: { type: 'run', time: '24:25' }, // Adj 24:10 = 10
+                    2: { type: 'spec' },               // 10
+                    3: { type: 'run', time: '24:15' }, // Adj 23:46 -> new SB (+5) = 15
+                    4: { type: 'run', time: '25:00' }  // Adj 23:38 -> new SB (+5) = 15
+                }
+            },
+            {
+                id: 'r9',
+                name: 'Ben Hargreaves',
+                category: 'M',
+                preLeagueBest: '20:15',
+                results: {
+                    1: { type: 'run', time: '20:25' }, // Adj 20:13 -> new SB (+5) = 15
+                    3: { type: 'run', time: '20:20' }, // Adj 19:56 -> new SB (+5) = 15
+                    4: { type: 'run', time: '21:10' }  // Adj 20:00 = 10
+                }
+            }
+        ];
+
+        let events = JSON.parse(JSON.stringify(baseEvents));
+        let runners = JSON.parse(JSON.stringify(sampleRunnersData));
+
+        // UI Filter & View State
+        let state = {
+            isSampleMode: true,
+            searchQuery: '',
+            categoryFilter: 'ALL',     // 'ALL' | 'F' | 'M'
+            sortBy: 'titleStandings',  // 'titleStandings' | 'rawPoints' | 'runs' | 'benchmark' | 'name'
+            displayMode: 'both',       // 'both' | 'points' | 'time'
+            isNewRunnerModal: false,
+            modalParticipationType: 'run' // 'run' | 'vol' | 'spec' | 'dns'
+        };
+
+        // =========================================================================
+        // 2. TIME, COURSE ADJUSTMENT & EXACT LEAGUE SCORING ENGINE
+        // =========================================================================
+
+        function parseTimeToSeconds(timeStr) {
+            if (!timeStr) return Infinity;
+            const parts = String(timeStr).trim().split(':');
+            if (parts.length !== 2) return Infinity;
+            const mins = parseInt(parts[0], 10);
+            const secs = parseInt(parts[1], 10);
+            if (isNaN(mins) || isNaN(secs)) return Infinity;
+            return mins * 60 + secs;
+        }
+
+        function formatSecondsToTime(totalSeconds) {
+            if (!isFinite(totalSeconds) || totalSeconds <= 0) return '-';
+            const rounded = Math.round(totalSeconds);
+            const mins = Math.floor(rounded / 60);
+            const secs = rounded % 60;
+            return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function normalizeTimeString(timeStr) {
+            const parts = timeStr.trim().split(':');
+            const mins = String(parseInt(parts[0], 10)).padStart(2, '0');
+            const secs = String(parseInt(parts[1], 10)).padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        function getAdjustedSeconds(actualTimeStr, courseFactor) {
+            const rawSec = parseTimeToSeconds(actualTimeStr);
+            if (!isFinite(rawSec)) return Infinity;
+            return Math.round(rawSec * courseFactor);
+        }
+
+        function recalculateAllScores() {
+            // Step 1: Initialize each runner's starting benchmark from Pre-League 3-Month Best (if provided)
+            runners.forEach(runner => {
+                const preSec = parseTimeToSeconds(runner.preLeagueBest);
+                runner.preLeagueSeconds = isFinite(preSec) ? preSec : Infinity;
+                runner.startingBenchmarkSeconds = runner.preLeagueSeconds;
+                runner.currentBenchmarkSeconds = runner.preLeagueSeconds;
+                runner.hasFirstLeagueRun = false;
+            });
+
+            // Step 2: Process Events 1 through 6 chronologically
+            events.forEach(ev => {
+                let roundImprovers = [];
+
+                runners.forEach(runner => {
+                    const res = runner.results[ev.id];
+                    if (!res) return;
+
+                    // Base 10 points for attending (running, volunteering, or spectating)
+                    res.attendancePts = 10;
+                    res.sbPts = 0;
+                    res.improverPts = 0;
+                    res.isSeasonBest = false;
+                    res.isBiggestImprover = false;
+                    res.pctImprovement = null;
+                    res.adjustedSeconds = null;
+                    res.adjustedTime = null;
+                    res.enteringBenchmarkStr = isFinite(runner.currentBenchmarkSeconds)
+                        ? formatSecondsToTime(runner.currentBenchmarkSeconds)
+                        : 'First Run';
+
+                    if (res.type === 'run') {
+                        const adjSec = getAdjustedSeconds(res.time, ev.courseFactor);
+                        res.adjustedSeconds = adjSec;
+                        res.adjustedTime = formatSecondsToTime(adjSec);
+
+                        if (!runner.hasFirstLeagueRun) {
+                            // Rule: Starting benchmark is the faster of first league run OR 3-month pre-league best
+                            runner.hasFirstLeagueRun = true;
+                            if (!isFinite(runner.preLeagueSeconds)) {
+                                // No 3-month pre-league best recorded -> first league run sets starting benchmark
+                                runner.startingBenchmarkSeconds = adjSec;
+                                runner.currentBenchmarkSeconds = adjSec;
+                                res.pctImprovement = 0;
+                            } else if (adjSec < runner.preLeagueSeconds) {
+                                // Faster than 3-month pre-league best -> sets faster starting benchmark AND counts as SB!
+                                const pct = ((runner.preLeagueSeconds - adjSec) / runner.preLeagueSeconds) * 100;
+                                res.pctImprovement = pct;
+                                res.isSeasonBest = true;
+                                res.sbPts = 5;
+                                runner.startingBenchmarkSeconds = adjSec;
+                                runner.currentBenchmarkSeconds = adjSec;
+                                if (pct > 0) {
+                                    roundImprovers.push({ res, pct });
+                                }
+                            } else {
+                                // Slower than or equal to 3-month pre-league best -> pre-league best remains starting benchmark
+                                const pct = ((runner.preLeagueSeconds - adjSec) / runner.preLeagueSeconds) * 100;
+                                res.pctImprovement = pct;
+                            }
+                        } else {
+                            // Subsequent league run compared against current course-adjusted season benchmark
+                            const prevBench = runner.currentBenchmarkSeconds;
+                            const pct = ((prevBench - adjSec) / prevBench) * 100;
+                            res.pctImprovement = pct;
+
+                            if (adjSec < prevBench) {
+                                res.isSeasonBest = true;
+                                res.sbPts = 5;
+                                runner.currentBenchmarkSeconds = adjSec;
+                                if (pct > 0) {
+                                    roundImprovers.push({ res, pct });
+                                }
+                            }
+                        }
+                    }
+
+                    res.pts = res.attendancePts + res.sbPts;
+                });
+
+                // Step 3: Award +10 bonus points to the runner(s) making the biggest % improvement at this round
+                if (roundImprovers.length > 0) {
+                    roundImprovers.sort((a, b) => b.pct - a.pct);
+                    const topPct = roundImprovers[0].pct;
+                    roundImprovers.forEach(item => {
+                        if (Math.abs(item.pct - topPct) < 0.0001) {
+                            item.res.isBiggestImprover = true;
+                            item.res.improverPts = 10;
+                            item.res.pts += 10;
+                        }
+                    });
+                }
+            });
+
+            // Step 4: Calculate Championship Points (Best 3 Full + 4th Half + Wicked Wango Card + Title Qualification)
+            runners.forEach(runner => {
+                const attendedEntries = [];
+                let runsCount = 0;
+                let volCount = 0;
+                let specCount = 0;
+
+                for (let evId = 1; evId <= 6; evId++) {
+                    const res = runner.results[evId];
+                    if (res) {
+                        attendedEntries.push({ evId, pts: res.pts || 0 });
+                        if (res.type === 'run') runsCount++;
+                        else if (res.type === 'vol') volCount++;
+                        else if (res.type === 'spec') specCount++;
+                    }
+                }
+
+                // Sort attended round scores descending
+                const sortedRounds = [...attendedEntries].sort((a, b) => b.pts - a.pts);
+
+                const fullCountIds = new Set(sortedRounds.slice(0, 3).map(e => e.evId));
+                const halfCountId = sortedRounds.length >= 4 ? sortedRounds[3].evId : null;
+
+                const top3Sum = sortedRounds.slice(0, 3).reduce((sum, e) => sum + e.pts, 0);
+                const fourthHalfPts = sortedRounds.length >= 4 ? sortedRounds[3].pts * 0.5 : 0;
+
+                // Wicked Wango Card: +5 pts for attending all 6 events (run, vol, or spec)
+                const hasWickedWango = attendedEntries.length === 6;
+                const wangoPts = hasWickedWango ? 5 : 0;
+
+                runner.eventsAttended = attendedEntries.length;
+                runner.runsCompleted = runsCount;
+                runner.volCompleted = volCount;
+                runner.specCompleted = specCount;
+                runner.isTitleQualified = runsCount >= 3;
+
+                runner.fullCountIds = fullCountIds;
+                runner.halfCountId = halfCountId;
+                runner.hasWickedWango = hasWickedWango;
+                runner.wangoPts = wangoPts;
+
+                runner.rawAllRoundsPts = attendedEntries.reduce((sum, e) => sum + e.pts, 0);
+                runner.leaguePoints = top3Sum + fourthHalfPts + wangoPts;
+
+                runner.startingBenchmarkStr = isFinite(runner.startingBenchmarkSeconds)
+                    ? formatSecondsToTime(runner.startingBenchmarkSeconds)
+                    : 'Pending 1st Run';
+                runner.currentBenchmarkStr = isFinite(runner.currentBenchmarkSeconds)
+                    ? formatSecondsToTime(runner.currentBenchmarkSeconds)
+                    : '-';
+            });
+
+            syncEventStatuses();
+        }
+
+        function syncEventStatuses() {
+            let foundNext = false;
+            events.forEach(ev => {
+                const hasAnyResults = runners.some(r => Boolean(r.results[ev.id]));
+                if (hasAnyResults && ev.status !== 'completed') {
+                    ev.status = 'completed';
+                }
+            });
+
+            events.forEach(ev => {
+                if (ev.status !== 'completed') {
+                    if (!foundNext) {
+                        ev.status = 'next';
+                        foundNext = true;
+                    } else {
+                        ev.status = 'upcoming';
+                    }
+                }
+            });
+        }
+
+        function formatPts(num) {
+            return Number.isInteger(num) ? String(num) : num.toFixed(1);
+        }
+
+        // Toggle between Sample Season (4/6) and Clean 2027 Pre-Season Slate
+        function toggleDemoData() {
+            state.isSampleMode = !state.isSampleMode;
+            const label = document.getElementById('demo-toggle-label');
+
+            if (state.isSampleMode) {
+                events = JSON.parse(JSON.stringify(baseEvents));
+                runners = JSON.parse(JSON.stringify(sampleRunnersData));
+                label.textContent = 'Mode: Sample Season (4/6)';
+                showToast('Loaded sample 4-round season standings.');
+            } else {
+                events = baseEvents.map((ev, idx) => ({
+                    ...ev,
+                    status: idx === 0 ? 'next' : 'upcoming'
+                }));
+                runners = sampleRunnersData.map(r => ({
+                    ...r,
+                    results: {}
+                }));
+                label.textContent = 'Mode: 2027 Pre-Season';
+                showToast('Reset to clean 2027 pre-season slate (ready for 9 Jan!).');
+            }
+            renderAll();
+        }
+
+        // =========================================================================
+        // 3. COURSE FACTOR DRAWER & RENDERING FUNCTIONS
+        // =========================================================================
+
+        function toggleCourseFactorPanel() {
+            const panel = document.getElementById('course-factor-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                renderCourseFactorPanel();
+            }
+        }
+
+        function renderCourseFactorPanel() {
+            const grid = document.getElementById('course-factors-grid');
+            grid.innerHTML = events.map(ev => `
+                <div class="p-3.5 rounded-2xl bg-velo-dark border border-white/10 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-[11px] font-bold text-velo-lime uppercase">${ev.shortDate} &bull; ${ev.name}</div>
+                        <div class="text-sm font-extrabold text-white truncate">${ev.location}</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <label for="factor-input-${ev.id}" class="text-[11px] text-slate-400 font-semibold">Factor:</label>
+                        <input
+                            id="factor-input-${ev.id}"
+                            type="number"
+                            step="0.005"
+                            min="0.850"
+                            max="1.050"
+                            value="${ev.courseFactor.toFixed(3)}"
+                            onchange="updateCourseFactor(${ev.id}, this.value)"
+                            class="w-20 px-2.5 py-1.5 text-xs font-mono font-bold text-right bg-velo-card border border-white/20 rounded-lg text-velo-lime focus:outline-none focus:ring-2 focus:ring-velo-lime"
+                        />
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCourseFactor(eventId, val) {
+            const num = parseFloat(val);
+            if (isNaN(num) || num < 0.85 || num > 1.05) {
+                showToast('Please enter a course factor between 0.850 and 1.050.');
+                renderCourseFactorPanel();
+                return;
+            }
+            const ev = events.find(e => e.id === eventId);
+            if (ev) {
+                ev.courseFactor = num;
+                renderAll();
+                showToast(`Updated ${ev.location} course factor to ${num.toFixed(3)}.`);
+            }
+        }
+
+        function resetCourseFactors() {
+            events.forEach((ev, idx) => {
+                ev.courseFactor = baseEvents[idx].courseFactor;
+            });
+            renderCourseFactorPanel();
+            renderAll();
+            showToast('Course difficulty factors reset to default values.');
+        }
+
+        function renderHeaderStats() {
+            const completedCount = events.filter(e => e.status === 'completed').length;
+            document.getElementById('stat-events-completed').textContent = `${completedCount} / 6`;
+            document.getElementById('stat-total-runners').textContent = runners.length;
+
+            const nextEv = events.find(e => e.status === 'next') || events.find(e => e.status === 'upcoming');
+            document.getElementById('stat-next-fixture').textContent = nextEv
+                ? `${nextEv.shortDate} – ${nextEv.location}`
+                : 'Series Complete!';
+
+            // Title leader prioritizes runners who have >= 3 runs (or shows current top contender with run count)
+            const sortedTitle = [...runners].sort((a, b) => {
+                if (a.isTitleQualified !== b.isTitleQualified) return a.isTitleQualified ? -1 : 1;
+                if (b.leaguePoints !== a.leaguePoints) return b.leaguePoints - a.leaguePoints;
+                return a.currentBenchmarkSeconds - b.currentBenchmarkSeconds;
+            });
+
+            if (sortedTitle.length > 0 && sortedTitle[0].leaguePoints > 0) {
+                const top = sortedTitle[0];
+                document.getElementById('stat-current-leader').textContent =
+                    `${top.name} (${formatPts(top.leaguePoints)} pts)`;
+            } else {
+                document.getElementById('stat-current-leader').textContent = 'Starts 9 Jan 2027';
+            }
+        }
+
+        function renderSchedule() {
+            const grid = document.getElementById('events-grid');
+            grid.innerHTML = '';
+
+            events.forEach(ev => {
+                const turnout = runners.filter(r => Boolean(r.results[ev.id])).length;
+
+                // Find Biggest % Improver(s) at this round
+                const roundImprovers = runners
+                    .filter(r => r.results[ev.id] && r.results[ev.id].isBiggestImprover)
+                    .map(r => ({
+                        name: r.name.split(' ')[0],
+                        pct: r.results[ev.id].pctImprovement
+                    }));
+
+                let badgeHtml = '';
+                let cardBorder = 'border-white/10 bg-velo-dark/90';
+                if (ev.status === 'completed') {
+                    cardBorder = 'border-velo-lime/40 bg-velo-dark';
+                    badgeHtml = `
+                        <button onclick="toggleEventStatus(${ev.id})" title="Click to toggle status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-velo-lime/15 text-velo-lime border border-velo-lime/40 hover:bg-velo-lime/25 transition-colors cursor-pointer">
+                            <span class="w-1.5 h-1.5 rounded-full bg-velo-lime"></span> Completed
+                        </button>`;
+                } else if (ev.status === 'next') {
+                    cardBorder = 'border-velo-pink bg-gradient-to-b from-velo-pink/15 to-velo-dark ring-1 ring-velo-pink/40';
+                    badgeHtml = `
+                        <button onclick="toggleEventStatus(${ev.id})" title="Click to toggle status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-velo-pink/20 text-pink-200 border border-velo-pink/50 hover:bg-velo-pink/30 transition-colors cursor-pointer">
+                            <span class="w-1.5 h-1.5 rounded-full bg-velo-pink animate-pulse"></span> Next Fixture
+                        </button>`;
+                } else {
+                    badgeHtml = `
+                        <button onclick="toggleEventStatus(${ev.id})" title="Click to toggle status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 text-slate-400 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer">
+                            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span> Upcoming
+                        </button>`;
+                }
+
+                // Update table column header with date, venue & course factor
+                const th = document.getElementById(`th-ev-${ev.id}`);
+                if (th) {
+                    const shortLoc = ev.location.split(',')[0];
+                    th.innerHTML = `
+                        <div class="flex flex-col items-center">
+                            <span class="text-velo-lime font-extrabold">${ev.shortDate}</span>
+                            <span class="text-[10px] font-medium text-slate-300 normal-case truncate max-w-[86px]" title="${ev.location}">${shortLoc}</span>
+                            <span class="text-[9px] font-mono text-slate-500">&times;${ev.courseFactor.toFixed(3)}</span>
+                        </div>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = `rounded-2xl border ${cardBorder} p-4 sm:p-5 hover:border-velo-lime/70 transition-all flex flex-col justify-between gap-4`;
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-velo-lime">
+                                <i data-lucide="map-pin" class="w-4 h-4 fill-velo-lime text-velo-dark"></i>
+                                ${ev.name} &bull; ${ev.date}
+                            </span>
+                            ${badgeHtml}
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${ev.location}</h3>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 shrink-0" title="Course Difficulty Factor">
+                                    Factor &times;${ev.courseFactor.toFixed(3)}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">${ev.terrain}</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                        <div class="text-xs truncate">
+                            ${roundImprovers.length > 0
+                                ? `<span class="text-velo-pink font-bold">&#9733; Top Improver:</span> <span class="font-bold text-white">${roundImprovers.map(i => `${i.name} (-${i.pct.toFixed(1)}%)`).join(', ')}</span>`
+                                : `<span class="text-slate-400">${turnout > 0 ? `${turnout} attended` : '9:00 AM Start'}</span>`
+                            }
+                        </div>
+                        <button onclick="openModal(null, ${ev.id})" class="text-xs font-extrabold text-velo-lime hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer">
+                            Log Result <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            const emptyState = document.getElementById('empty-state');
+            tbody.innerHTML = '';
+
+            const categoryPool = runners.filter(r =>
+                state.categoryFilter === 'ALL' ? true : r.category === state.categoryFilter
+            );
+
+            // Title Standings Rank: Qualified (3+ runs) first, then by League Points, then faster Current Adjusted Benchmark
+            const rankedPool = [...categoryPool].sort((a, b) => {
+                if (a.isTitleQualified !== b.isTitleQualified) return a.isTitleQualified ? -1 : 1;
+                if (b.leaguePoints !== a.leaguePoints) return b.leaguePoints - a.leaguePoints;
+                return a.currentBenchmarkSeconds - b.currentBenchmarkSeconds;
+            });
+
+            const rankMap = new Map();
+            rankedPool.forEach((r, index) => {
+                rankMap.set(r.id, index + 1);
+            });
+
+            let filtered = categoryPool.filter(r =>
+                r.name.toLowerCase().includes(state.searchQuery.toLowerCase().trim())
+            );
+
+            filtered.sort((a, b) => {
+                if (state.sortBy === 'titleStandings') {
+                    if (a.isTitleQualified !== b.isTitleQualified) return a.isTitleQualified ? -1 : 1;
+                    if (b.leaguePoints !== a.leaguePoints) return b.leaguePoints - a.leaguePoints;
+                    return a.currentBenchmarkSeconds - b.currentBenchmarkSeconds;
+                }
+                if (state.sortBy === 'rawPoints') {
+                    if (b.leaguePoints !== a.leaguePoints) return b.leaguePoints - a.leaguePoints;
+                    return b.runsCompleted - a.runsCompleted;
+                }
+                if (state.sortBy === 'runs') {
+                    if (b.runsCompleted !== a.runsCompleted) return b.runsCompleted - a.runsCompleted;
+                    return b.leaguePoints - a.leaguePoints;
+                }
+                if (state.sortBy === 'benchmark') {
+                    return a.currentBenchmarkSeconds - b.currentBenchmarkSeconds;
+                }
+                if (state.sortBy === 'name') {
+                    return a.name.localeCompare(b.name);
+                }
+                return 0;
+            });
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(runner => {
+                const rank = rankMap.get(runner.id);
+
+                let rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold text-slate-400 bg-white/5">${rank}</span>`;
+                if (runner.leaguePoints > 0 && runner.isTitleQualified) {
+                    if (rank === 1) {
+                        rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-black text-velo-dark bg-velo-lime shadow-sm shadow-velo-lime/30">1</span>`;
+                    } else if (rank === 2) {
+                        rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold text-velo-dark bg-slate-200">2</span>`;
+                    } else if (rank === 3) {
+                        rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-extrabold text-white bg-velo-pink">3</span>`;
+                    }
+                } else if (!runner.isTitleQualified && runner.leaguePoints > 0) {
+                    rankBadge = `<span title="Requires 3+ runs to qualify for overall title" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-[11px] font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30">${rank}*</span>`;
+                }
+
+                let eventCellsHtml = '';
+                for (let evId = 1; evId <= 6; evId++) {
+                    const res = runner.results[evId];
+                    const isFullCount = runner.fullCountIds.has(evId);
+                    const isHalfCount = runner.halfCountId === evId;
+
+                    if (!res) {
+                        eventCellsHtml += `
+                            <td class="py-2.5 px-1.5 text-center">
+                                <button onclick="openModal('${runner.id}', ${evId})" title="Log result for ${runner.name} - Event ${evId}" class="w-full py-2.5 px-1 rounded-lg border border-dashed border-transparent hover:border-velo-lime/50 hover:bg-white/5 text-slate-600 hover:text-velo-lime text-xs font-medium transition-all cursor-pointer">
+                                    &ndash;
+                                </button>
+                            </td>
+                        `;
+                    } else if (res.type === 'vol' || res.type === 'spec') {
+                        const roleLabel = res.type === 'vol' ? 'VOL' : 'SPEC';
+                        const displayedPts = isHalfCount ? formatPts(res.pts * 0.5) : formatPts(res.pts);
+                        let boxClass = 'bg-white/5 border-white/10 text-slate-500 opacity-75';
+                        let statusTag = 'Dropped';
+                        if (isFullCount) {
+                            boxClass = 'bg-velo-lime/15 border-velo-lime/50 text-white';
+                            statusTag = 'Full (100%)';
+                        } else if (isHalfCount) {
+                            boxClass = 'bg-amber-400/15 border-amber-400/50 text-amber-200';
+                            statusTag = '4th Best (50%)';
+                        }
+
+                        eventCellsHtml += `
+                            <td class="py-2.5 px-1.5 text-center">
+                                <button onclick="openModal('${runner.id}', ${evId})" title="${roleLabel === 'VOL' ? 'Volunteered' : 'Spectated'} • 10 Attendance pts • ${statusTag}" class="w-full py-1.5 px-1.5 rounded-lg border ${boxClass} hover:ring-2 hover:ring-velo-lime transition-all cursor-pointer flex flex-col items-center justify-center">
+                                    ${state.displayMode !== 'time' ? `<span class="font-extrabold text-xs leading-tight">${displayedPts} <span class="text-[9px] font-normal">pts</span></span>` : ''}
+                                    <span class="text-[10px] font-bold uppercase tracking-wider ${isFullCount ? 'text-velo-lime' : isHalfCount ? 'text-amber-300' : 'text-slate-400'}">${roleLabel}${isHalfCount ? ' ½' : ''}</span>
+                                </button>
+                            </td>
+                        `;
+                    } else {
+                        // Run result
+                        const displayedPts = isHalfCount ? formatPts(res.pts * 0.5) : formatPts(res.pts);
+                        let boxClass = 'bg-white/5 border-white/10 text-slate-500 line-through decoration-slate-600';
+                        let countNote = 'Dropped (5th/6th best)';
+                        if (isFullCount) {
+                            boxClass = 'bg-velo-lime/15 border-velo-lime/50 text-white';
+                            countNote = 'Top 3 (100% pts)';
+                        } else if (isHalfCount) {
+                            boxClass = 'bg-amber-400/15 border-amber-400/50 text-amber-100';
+                            countNote = '4th Best (50% pts)';
+                        }
+
+                        // Bonus micro-badges
+                        let bonusPill = '';
+                        if (res.isBiggestImprover) {
+                            bonusPill = `<span class="px-1 rounded bg-velo-pink text-white font-extrabold text-[9px] leading-tight">+10% IMP</span>`;
+                        } else if (res.isSeasonBest) {
+                            bonusPill = `<span class="px-1 rounded bg-velo-lime text-velo-dark font-extrabold text-[9px] leading-tight">SB +5</span>`;
+                        }
+
+                        let innerContent = '';
+                        if (state.displayMode === 'both') {
+                            innerContent = `
+                                <div class="flex items-center justify-center gap-1">
+                                    <span class="font-extrabold text-xs leading-tight ${isFullCount ? 'text-velo-lime' : isHalfCount ? 'text-amber-300' : 'text-slate-500'}">${displayedPts}${isHalfCount ? '½' : ''}</span>
+                                    ${bonusPill}
+                                </div>
+                                <span class="text-[10px] font-mono ${isFullCount || isHalfCount ? 'text-slate-300' : 'text-slate-500'}">Adj ${res.adjustedTime}</span>
+                            `;
+                        } else if (state.displayMode === 'points') {
+                            innerContent = `
+                                <span class="font-extrabold text-xs ${isFullCount ? 'text-velo-lime' : isHalfCount ? 'text-amber-300' : 'text-slate-500'}">${displayedPts} pts</span>
+                                ${bonusPill}
+                            `;
+                        } else {
+                            innerContent = `
+                                <span class="font-mono font-bold text-[11px] leading-tight ${isFullCount || isHalfCount ? 'text-white' : 'text-slate-500'}">Adj ${res.adjustedTime}</span>
+                                <span class="font-mono text-[9px] text-slate-400">Raw ${res.time}</span>
+                            `;
+                        }
+
+                        const pctText = res.pctImprovement !== null
+                            ? `${res.pctImprovement >= 0 ? '+' : ''}${res.pctImprovement.toFixed(2)}% vs benchmark`
+                            : '';
+
+                        eventCellsHtml += `
+                            <td class="py-2.5 px-1.5 text-center">
+                                <button onclick="openModal('${runner.id}', ${evId})" title="Raw: ${res.time} | Course-Adj: ${res.adjustedTime} (${pctText}) | Breakdown: 10 att${res.sbPts ? ' + 5 SB' : ''}${res.improverPts ? ' + 10 Improver' : ''} = ${res.pts} pts (${countNote})" class="w-full py-1 px-1.5 rounded-lg border ${boxClass} hover:ring-2 hover:ring-velo-lime transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5">
+                                    ${innerContent}
+                                </button>
+                            </td>
+                        `;
+                    }
+                }
+
+                const catBadge = runner.category === 'F'
+                    ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-velo-pink/20 text-pink-200 border border-velo-pink/40">F</span>`
+                    : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/10 text-slate-300 border border-white/15">M</span>`;
+
+                const qualBadge = runner.isTitleQualified
+                    ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-velo-lime/15 text-velo-lime border border-velo-lime/30" title="Completed ${runner.runsCompleted} runs (3+ required for overall title)">Title Eligible</span>`
+                    : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/30" title="Must complete at least 3 runs to qualify for overall league title">${runner.runsCompleted}/3 Runs</span>`;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-white/[0.03] transition-colors group';
+                tr.innerHTML = `
+                    <td class="py-3 pl-5 pr-2 whitespace-nowrap">${rankBadge}</td>
+                    <td class="py-3 px-3">
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="font-bold text-white">${runner.name}</span>
+                            ${catBadge}
+                            ${qualBadge}
+                        </div>
+                        <div class="text-[11px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-x-2">
+                            <span>Start: <strong class="font-mono text-slate-300">${runner.startingBenchmarkStr}</strong></span>
+                            <span>&rarr;</span>
+                            <span>Current SB: <strong class="font-mono text-velo-lime">${runner.currentBenchmarkStr}</strong></span>
+                        </div>
+                    </td>
+                    ${eventCellsHtml}
+                    <td class="py-3 px-3 text-center whitespace-nowrap">
+                        <div class="text-xs font-extrabold ${runner.isTitleQualified ? 'text-white' : 'text-amber-300'}">${runner.runsCompleted} runs</div>
+                        <div class="text-[10px] text-slate-400">${runner.eventsAttended}/6 attended</div>
+                    </td>
+                    <td class="py-3 px-3 text-right whitespace-nowrap">
+                        ${runner.hasWickedWango
+                            ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-velo-pink/20 text-pink-200 border border-velo-pink/50" title="Wicked Wango Card: +5 bonus points for attending all 6 events!">&#127183; +5</span>`
+                            : `<span class="text-[11px] font-mono text-slate-500">${runner.eventsAttended}/6</span>`
+                        }
+                    </td>
+                    <td class="py-3 pl-3 pr-5 text-right whitespace-nowrap bg-velo-lime/5 group-hover:bg-velo-lime/10 transition-colors">
+                        <span class="text-base font-extrabold text-velo-lime">${formatPts(runner.leaguePoints)}</span>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderAll() {
+            recalculateAllScores();
+            renderHeaderStats();
+            renderSchedule();
+            renderLeaderboard();
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 4. INTERACTIVE CONTROLS & FILTERS
+        // =========================================================================
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            renderLeaderboard();
+        });
+
+        function setCategoryFilter(cat) {
+            state.categoryFilter = cat;
+            ['ALL', 'F', 'M'].forEach(c => {
+                const btn = document.getElementById(`filter-${c}`);
+                if (c === cat) {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-velo-lime text-velo-dark cursor-pointer';
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+                }
+            });
+            renderLeaderboard();
+        }
+
+        function handleSortChange(sortValue) {
+            state.sortBy = sortValue;
+            renderLeaderboard();
+        }
+
+        function setDisplayMode(mode) {
+            state.displayMode = mode;
+            ['both', 'points', 'time'].forEach(m => {
+                const btn = document.getElementById(`mode-${m}`);
+                if (m === mode) {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-velo-lime text-velo-dark cursor-pointer';
+                } else {
+                    btn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+                }
+            });
+            renderLeaderboard();
+        }
+
+        function toggleEventStatus(eventId) {
+            const ev = events.find(e => e.id === eventId);
+            if (!ev) return;
+
+            const order = ['upcoming', 'next', 'completed'];
+            const nextIdx = (order.indexOf(ev.status) + 1) % order.length;
+            ev.status = order[nextIdx];
+
+            renderHeaderStats();
+            renderSchedule();
+            lucide.createIcons();
+            showToast(`${ev.name} (${ev.location}) marked as ${ev.status}.`);
+        }
+
+        // =========================================================================
+        // 5. MODAL & FORM SUBMISSION LOGIC
+        // =========================================================================
+
+        function openModal(preselectedRunnerId = null, preselectedEventId = null) {
+            const modal = document.getElementById('result-modal');
+            const runnerSelect = document.getElementById('modal-runner-select');
+            const eventSelect = document.getElementById('modal-event-select');
+            const errorBanner = document.getElementById('modal-error');
+            errorBanner.classList.add('hidden');
+
+            state.isNewRunnerModal = false;
+            updateRunnerModeUI();
+
+            const sortedRunners = [...runners].sort((a, b) => a.name.localeCompare(b.name));
+            runnerSelect.innerHTML = sortedRunners
+                .map(r => `<option value="${r.id}">${r.name} (${r.category})</option>`)
+                .join('');
+
+            if (preselectedRunnerId) {
+                runnerSelect.value = preselectedRunnerId;
+            }
+
+            eventSelect.innerHTML = events
+                .map(ev => `<option value="${ev.id}">${ev.date} – ${ev.location}</option>`)
+                .join('');
+
+            if (preselectedEventId) {
+                eventSelect.value = String(preselectedEventId);
+            } else {
+                const nextEv = events.find(e => e.status === 'next') || events[0];
+                eventSelect.value = String(nextEv.id);
+            }
+
+            syncModalFields();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('result-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleNewRunnerMode() {
+            state.isNewRunnerModal = !state.isNewRunnerModal;
+            updateRunnerModeUI();
+            syncModalFields();
+        }
+
+        function updateRunnerModeUI() {
+            const existingGroup = document.getElementById('existing-runner-group');
+            const newGroup = document.getElementById('new-runner-group');
+            const toggleBtn = document.getElementById('toggle-runner-btn');
+
+            if (state.isNewRunnerModal) {
+                existingGroup.classList.add('hidden');
+                newGroup.classList.remove('hidden');
+                toggleBtn.textContent = 'Select Existing Athlete';
+                document.getElementById('modal-new-name').value = '';
+                document.getElementById('modal-new-name').focus();
+            } else {
+                existingGroup.classList.remove('hidden');
+                newGroup.classList.add('hidden');
+                toggleBtn.textContent = '+ Add New Athlete';
+            }
+        }
+
+        function setParticipationType(ptype) {
+            state.modalParticipationType = ptype;
+            const types = ['run', 'vol', 'spec', 'dns'];
+            types.forEach(t => {
+                const btn = document.getElementById(`ptype-${t}`);
+                if (t === ptype) {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold border transition-all bg-velo-lime border-velo-lime text-velo-dark cursor-pointer';
+                } else {
+                    btn.className = 'py-2.5 px-2 rounded-xl text-xs font-bold border transition-all bg-velo-dark border-white/15 text-slate-300 hover:border-white/30 cursor-pointer';
+                }
+            });
+
+            const timeGroup = document.getElementById('time-input-group');
+            if (ptype === 'run') {
+                timeGroup.classList.remove('hidden');
+                updateModalLivePreview();
+            } else {
+                timeGroup.classList.add('hidden');
+            }
+        }
+
+        function syncModalFields() {
+            const timeInput = document.getElementById('modal-time');
+            const preBenchInput = document.getElementById('modal-pre-benchmark');
+            const benchNote = document.getElementById('modal-active-benchmark-note');
+
+            if (state.isNewRunnerModal) {
+                setParticipationType('run');
+                timeInput.value = '';
+                preBenchInput.value = '';
+                benchNote.textContent = 'Starting benchmark: faster of 1st run or 3-mo best';
+                updateModalLivePreview();
+                return;
+            }
+
+            const runnerId = document.getElementById('modal-runner-select').value;
+            const eventId = Number(document.getElementById('modal-event-select').value);
+            const runner = runners.find(r => r.id === runnerId);
+
+            if (!runner) return;
+
+            preBenchInput.value = runner.preLeagueBest || '';
+            benchNote.textContent = `Current season benchmark: ${runner.currentBenchmarkStr}`;
+
+            const existingRes = runner.results[eventId];
+            if (!existingRes) {
+                setParticipationType('run');
+                timeInput.value = '';
+                updateModalLivePreview();
+                return;
+            }
+
+            if (existingRes.type === 'vol') {
+                setParticipationType('vol');
+                timeInput.value = '';
+            } else if (existingRes.type === 'spec') {
+                setParticipationType('spec');
+                timeInput.value = '';
+            } else {
+                setParticipationType('run');
+                timeInput.value = existingRes.time || '';
+            }
+            updateModalLivePreview();
+        }
+
+        function updateModalLivePreview() {
+            const liveAdjEl = document.getElementById('modal-live-adj');
+            const liveDiffEl = document.getElementById('modal-live-diff');
+            const rawTime = document.getElementById('modal-time').value.trim();
+            const eventId = Number(document.getElementById('modal-event-select').value);
+            const evObj = events.find(ev => ev.id === eventId);
+
+            const timeRegex = /^[0-5]?[0-9]:[0-5][0-9]$/;
+            if (!evObj || !timeRegex.test(rawTime)) {
+                liveAdjEl.textContent = '--:--';
+                liveDiffEl.textContent = evObj
+                    ? `Course factor: ×${evObj.courseFactor.toFixed(3)}`
+                    : 'Enter valid MM:SS time';
+                return;
+            }
+
+            const adjSec = getAdjustedSeconds(rawTime, evObj.courseFactor);
+            const adjStr = formatSecondsToTime(adjSec);
+            liveAdjEl.textContent = `${adjStr} (×${evObj.courseFactor.toFixed(3)})`;
+
+            // Determine comparison benchmark
+            const preBenchRaw = document.getElementById('modal-pre-benchmark').value.trim();
+            let compSec = timeRegex.test(preBenchRaw) ? parseTimeToSeconds(preBenchRaw) : Infinity;
+
+            if (!state.isNewRunnerModal) {
+                const runnerId = document.getElementById('modal-runner-select').value;
+                const runner = runners.find(r => r.id === runnerId);
+                if (runner && isFinite(runner.currentBenchmarkSeconds)) {
+                    compSec = Math.min(compSec, runner.currentBenchmarkSeconds);
+                }
+            }
+
+            if (!isFinite(compSec)) {
+                liveDiffEl.textContent = 'Sets starting benchmark • 10 attendance pts';
+            } else if (adjSec < compSec) {
+                const pct = ((compSec - adjSec) / compSec) * 100;
+                liveDiffEl.innerHTML = `<span class="text-velo-lime font-bold">New SB (-${pct.toFixed(2)}%) &rarr; 15 pts (+ improver chance!)</span>`;
+            } else {
+                const pct = ((adjSec - compSec) / compSec) * 100;
+                liveDiffEl.textContent = `+${pct.toFixed(2)}% vs benchmark • 10 attendance pts`;
+            }
+        }
+
+        function showModalError(msg) {
+            const err = document.getElementById('modal-error');
+            err.textContent = msg;
+            err.classList.remove('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const errorBanner = document.getElementById('modal-error');
+            errorBanner.classList.add('hidden');
+
+            const eventId = Number(document.getElementById('modal-event-select').value);
+            const evObj = events.find(ev => ev.id === eventId);
+            const preBenchRaw = document.getElementById('modal-pre-benchmark').value.trim();
+            const timeRegex = /^[0-5]?[0-9]:[0-5][0-9]$/;
+
+            if (preBenchRaw !== '' && !timeRegex.test(preBenchRaw)) {
+                showModalError('Pre-League 3-Month Best must be in MM:SS format (e.g. 22:10) or left blank.');
+                return;
+            }
+            const normalizedPreBench = preBenchRaw !== '' ? normalizeTimeString(preBenchRaw) : '';
+
+            let targetRunner = null;
+
+            if (state.isNewRunnerModal) {
+                const newName = document.getElementById('modal-new-name').value.trim();
+                const newCat = document.getElementById('modal-new-cat').value;
+
+                if (!newName) {
+                    showModalError('Please enter the athlete’s full name.');
+                    return;
+                }
+
+                targetRunner = {
+                    id: 'r' + Date.now(),
+                    name: newName,
+                    category: newCat,
+                    preLeagueBest: normalizedPreBench,
+                    results: {}
+                };
+                runners.push(targetRunner);
+            } else {
+                const runnerId = document.getElementById('modal-runner-select').value;
+                targetRunner = runners.find(r => r.id === runnerId);
+                if (targetRunner) {
+                    targetRunner.preLeagueBest = normalizedPreBench;
+                }
+            }
+
+            if (!targetRunner) return;
+
+            if (state.modalParticipationType === 'dns') {
+                delete targetRunner.results[eventId];
+                closeModal();
+                renderAll();
+                showToast(`Cleared ${targetRunner.name}'s attendance for ${evObj.location}.`);
+                return;
+            }
+
+            if (state.modalParticipationType === 'vol') {
+                targetRunner.results[eventId] = { type: 'vol' };
+                closeModal();
+                renderAll();
+                showToast(`Logged Volunteer attendance (10 pts) for ${targetRunner.name} at ${evObj.location}.`);
+                return;
+            }
+
+            if (state.modalParticipationType === 'spec') {
+                targetRunner.results[eventId] = { type: 'spec' };
+                closeModal();
+                renderAll();
+                showToast(`Logged Spectating/Support attendance (10 pts) for ${targetRunner.name} at ${evObj.location}.`);
+                return;
+            }
+
+            const rawTime = document.getElementById('modal-time').value.trim();
+            if (!timeRegex.test(rawTime)) {
+                showModalError('Please enter a valid 5K finish time in MM:SS format (e.g. 23:45).');
+                return;
+            }
+
+            const formattedTime = normalizeTimeString(rawTime);
+            targetRunner.results[eventId] = {
+                type: 'run',
+                time: formattedTime
+            };
+
+            closeModal();
+            renderAll();
+            showToast(`Saved ${formattedTime} for ${targetRunner.name} (${evObj.location}).`);
+        }
+
+        document.getElementById('result-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'result-modal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-velo-card text-white text-xs sm:text-sm font-semibold shadow-2xl border border-velo-lime/60 transition-all duration-300 opacity-0 translate-y-2';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-velo-lime shrink-0"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
+        });
+    </script>
+</body>
+</html>
