@@ -1542,7 +1542,7 @@
 
         .activity-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
         }
 
@@ -1899,8 +1899,8 @@
                 <div class="rule-card">
                     <h3 class="rule-card-title">1. Attendance Points</h3>
                     <ul class="rule-list">
-                        <li>Earn <strong>10 points</strong> for every fixture you attend across the winter series.</li>
-                        <li>Counts whether you <strong>Run</strong>, <strong>Volunteer</strong>, or <strong>Support / Spectate</strong> on the morning.</li>
+                        <li>Earn <strong>10 points</strong> simply for running or volunteering at each league event across the winter series.</li>
+                        <li>Counts whether you <strong>Run</strong> or <strong>Volunteer</strong> on the morning.</li>
                     </ul>
                 </div>
 
@@ -1939,7 +1939,7 @@
                 <div class="rule-card is-wango">
                     <h3 class="rule-card-title">🃏 THE WICKED WANGO CARD</h3>
                     <ul class="rule-list">
-                        <li>Attend <strong>all 6 out of 6</strong> winter fixtures (run, volunteer, or support) to unlock the <strong>Wicked Wango Card</strong>.</li>
+                        <li>Attend <strong>all 6 out of 6</strong> winter fixtures (run or volunteer) to unlock the <strong>Wicked Wango Card</strong>.</li>
                         <li>Automatically awards a <strong>+5 point bonus</strong> straight onto your final league total!</li>
                     </ul>
                 </div>
@@ -2069,7 +2069,6 @@
                     <div class="activity-grid">
                         <button type="button" id="act-run" class="activity-btn is-active" onclick="setActivityType('run')">🏃 Run</button>
                         <button type="button" id="act-volunteer" class="activity-btn" onclick="setActivityType('volunteer')">🦺 Volunteer</button>
-                        <button type="button" id="act-spectate" class="activity-btn" onclick="setActivityType('spectate')">📣 Spectate</button>
                     </div>
                 </div>
                 <div id="result-time-group">
@@ -2262,7 +2261,7 @@
 
                     leagueData.events.forEach(ev => {
                         const res = ath.results && ath.results[ev.id];
-                        if (!res) return;
+                        if (!res || (res.type !== 'run' && res.type !== 'volunteer')) return;
 
                         attendedCount += 1;
                         const basePts = 10;
@@ -2576,7 +2575,7 @@
 
                 container.innerHTML = leagueData.events.map(ev => {
                     const isNext = ev.id === nextId;
-                    const turnout = leagueData.athletes.filter(a => a.results && a.results[ev.id]).length;
+                    const turnout = leagueData.athletes.filter(a => a.results && a.results[ev.id] && (a.results[ev.id].type === 'run' || a.results[ev.id].type === 'volunteer')).length;
                     const clickAttr = ui.isAdmin ? `onclick="toggleFixtureCompleted(${ev.id})"` : '';
                     const clickCls = ui.isAdmin ? 'is-clickable' : '';
 
@@ -2689,7 +2688,7 @@
                         const ptsText = `${r.roundPts}${r.countMode === 'half' ? ' ½' : ''} pts`;
                         const roleOrTime = r.type === 'run'
                             ? `<span class="cell-time">${formatTime(r.adjSec)}</span>`
-                            : `<span class="cell-role">${r.type === 'volunteer' ? 'VOL' : 'SPEC'}</span>`;
+                            : `<span class="cell-role">VOL</span>`;
 
                         let contentHtml = '';
                         if (ui.displayMode === 'both') {
@@ -2699,7 +2698,7 @@
                         } else {
                             contentHtml = r.type === 'run'
                                 ? `<span class="cell-time" style="font-weight:700;">${formatTime(r.adjSec)}</span><span class="cell-time" style="color:var(--text-dim);">${formatTime(r.rawSec)}</span>`
-                                : `<span class="cell-role">${r.type === 'volunteer' ? 'VOL' : 'SPEC'}</span>`;
+                                : `<span class="cell-role">VOL</span>`;
                         }
 
                         const tags = [];
@@ -2915,7 +2914,7 @@
                 if (existing) {
                     titleEl.textContent = 'Edit Result';
                     delBtn.classList.remove('hidden');
-                    window.setActivityType(existing.type || 'run');
+                    window.setActivityType(existing.type === 'volunteer' ? 'volunteer' : 'run');
                     timeInput.value = existing.time || '';
                 } else {
                     titleEl.textContent = 'Log Result';
@@ -2927,11 +2926,12 @@
             };
 
             window.setActivityType = function (type) {
-                ui.activityType = type;
-                ['run', 'volunteer', 'spectate'].forEach(t => {
-                    document.getElementById('act-' + t).classList.toggle('is-active', t === type);
+                const safeType = type === 'volunteer' ? 'volunteer' : 'run';
+                ui.activityType = safeType;
+                ['run', 'volunteer'].forEach(t => {
+                    document.getElementById('act-' + t).classList.toggle('is-active', t === safeType);
                 });
-                document.getElementById('result-time-group').classList.toggle('hidden', type !== 'run');
+                document.getElementById('result-time-group').classList.toggle('hidden', safeType !== 'run');
             };
 
             window.updateAdjustedPreview = function () {
