@@ -2127,10 +2127,10 @@
         (function () {
             'use strict';
 
-            // 1. ULTRA-SIMPLE FIRESTORE REST API CONFIG (NO SDK, NEVER HANGS)
-            const FIRESTORE_URL = 'https://firestore.googleapis.com/v1/projects/velo-clinic-winter-league-2027/databases/(default)/documents/league/state';
+            // 1. EXACT FIRESTORE REST API ENDPOINT (matches leagues/velo-2027)
+            const FIRESTORE_URL = 'https://firestore.googleapis.com/v1/projects/velo-clinic-winter-league-2027/databases/(default)/documents/leagues/velo-2027';
             const TIMEOUT_MS = 6000;
-            const CACHE_KEY = 'velo_league_2027_cache';
+            const CACHE_KEY = 'velo_clinic_league_2027_v1';
             const ADMIN_SESSION_KEY = 'velo_league_2027_admin_unlocked';
 
             // 2. PRE-LOADED 2027 CALENDAR & RUNBRITAIN MEDIAN SSS RATINGS
@@ -2333,34 +2333,40 @@
                         attendedCount,
                         titleEligible: runCount >= 3,
                         wickedWangoBonus,
-                        leaguePts
+                        leaguePts,
+                        pos: 1
                     };
                 });
 
                 records.sort((a, b) => {
-                    if (a.titleEligible !== b.titleEligible) return a.titleEligible ? -1 : 1;
                     if (b.leaguePts !== a.leaguePts) return b.leaguePts - a.leaguePts;
                     if (b.runCount !== a.runCount) return b.runCount - a.runCount;
                     return a.athlete.name.localeCompare(b.athlete.name);
                 });
 
-                records.forEach((rec, idx) => { rec.pos = idx + 1; });
+                records.forEach((rec, idx) => {
+                    if (idx > 0 && rec.leaguePts === records[idx - 1].leaguePts) {
+                        rec.pos = records[idx - 1].pos;
+                    } else {
+                        rec.pos = idx + 1;
+                    }
+                });
+
                 return records;
             }
 
-            // 6. LOCAL STORAGE & ULTRA-SIMPLE FIRESTORE REST SYNC
+            // 6. LOCAL STORAGE & SAFE FIRESTORE REST SYNC (leagues/velo-2027)
             function buildPayload() {
-                const sssRatings = {};
-                const completedEvents = {};
-                leagueData.events.forEach(ev => {
-                    sssRatings[ev.id] = Number(ev.sss);
-                    completedEvents[ev.id] = Boolean(ev.completed);
-                });
-
                 return {
                     adminPin: leagueData.adminPin || '2027',
-                    sssRatings,
-                    completedEvents,
+                    events: leagueData.events.map(ev => ({
+                        id: Number(ev.id),
+                        date: String(ev.date),
+                        shortDate: String(ev.shortDate),
+                        venue: String(ev.venue),
+                        sss: Math.round(Number(ev.sss) * 10) / 10,
+                        completed: Boolean(ev.completed)
+                    })),
                     athletes: leagueData.athletes.map(a => ({
                         id: String(a.id),
                         name: String(a.name),
@@ -2377,6 +2383,11 @@
                     leagueData.adminPin = parsed.adminPin;
                 }
 
+                // Migrate legacy events (which used "factor" instead of "sss") cleanly while keeping completed flags
+                const hasValidSssEvents = Array.isArray(parsed.events)
+                    && parsed.events.length === DEFAULT_EVENTS.length
+                    && parsed.events.every(e => typeof e.sss === 'number' && !isNaN(e.sss));
+
                 leagueData.events = DEFAULT_EVENTS.map(defEv => {
                     let sss = defEv.sss;
                     let done = false;
@@ -2391,22 +2402,34 @@
                     if (Array.isArray(parsed.events)) {
                         const m = parsed.events.find(e => Number(e.id) === defEv.id);
                         if (m) {
-                            if (typeof m.sss === 'number' && m.sss >= -5.0 && m.sss <= 15.0) sss = Math.round(m.sss * 10) / 10;
-                            if (typeof m.completed === 'boolean') done = m.completed;
+                            if (hasValidSssEvents && typeof m.sss === 'number' && m.sss >= -5.0 && m.sss <= 15.0) {
+                                sss = Math.round(m.sss * 10) / 10;
+                            }
+                            if (typeof m.completed === 'boolean') {
+                                done = m.completed;
+                            }
                         }
                     }
 
                     return { ...defEv, sss, completed: done };
                 });
 
+                // Preserve existing athletes & nested or top-level results intact
+                const topResults = parsed.results && typeof parsed.results === 'object' ? parsed.results : {};
                 if (Array.isArray(parsed.athletes)) {
-                    leagueData.athletes = parsed.athletes.map(a => ({
-                        id: String(a.id || ('ath_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
-                        name: String(a.name || 'Unnamed Athlete'),
-                        parkrunId: String(a.parkrunId || '').toUpperCase(),
-                        preLeagueBest: String(a.preLeagueBest || ''),
-                        results: a.results && typeof a.results === 'object' ? a.results : {}
-                    }));
+                    leagueData.athletes = parsed.athletes.map(a => {
+                        const athId = String(a.id || ('ath_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)));
+                        const mergedResults = (a.results && typeof a.results === 'object')
+                            ? a.results
+                            : (topResults[athId] && typeof topResults[athId] === 'object' ? topResults[athId] : {});
+                        return {
+                            id: athId,
+                            name: String(a.name || 'Unnamed Athlete'),
+                            parkrunId: String(a.parkrunId || '').toUpperCase(),
+                            preLeagueBest: String(a.preLeagueBest || ''),
+                            results: mergedResults
+                        };
+                    });
                 }
             }
 
@@ -2486,12 +2509,15 @@
                 let finalState = 'local';
 
                 try {
-                    const res = await fetch(`${FIRESTORE_URL}?updateMask.fieldPaths=dataJson`, {
+                    const query = 'updateMask.fieldPaths=dataJson&updateMask.fieldPaths=athleteCount&updateMask.fieldPaths=updatedAt';
+                    const res = await fetch(`${FIRESTORE_URL}?${query}`, {
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
                             fields: {
-                                dataJson: { stringValue: JSON.stringify(payload) }
+                                dataJson: { stringValue: JSON.stringify(payload) },
+                                athleteCount: { integerValue: String(payload.athletes.length) },
+                                updatedAt: { stringValue: new Date().toISOString() }
                             }
                         }),
                         signal: controller.signal
