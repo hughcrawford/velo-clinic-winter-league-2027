@@ -17,13 +17,14 @@
         :root {
             --bg-dark: #0B0D10;
             --bg-charcoal: #0E1013;
-            --surface-card: #12151B;
+            --surface-card: #14171D;
             --surface-calendar: #111419;
             --surface-elevated: #191E26;
-            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-subtle: #242933;
             --border-strong: rgba(255, 255, 255, 0.16);
             --lime: #C6FF00;
             --pink: #FF007F;
+            --soft-pink: #F472B6;
             --amber: #F59E0B;
             --sky: #38BDF8;
             --text-white: #FFFFFF;
@@ -48,7 +49,7 @@
 
         body {
             min-height: 100vh;
-            background-color: var(--bg-dark);
+            background-color: var(--bg-charcoal);
             color: var(--text-primary);
             font-family: var(--font-sans);
             line-height: 1.5;
@@ -94,7 +95,7 @@
             opacity: 0.92;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 768px) {
             .corner-top-left { width: 150px; height: 115px; }
             .corner-bottom-right { width: 165px; height: 95px; }
         }
@@ -184,7 +185,7 @@
             color: var(--lime);
         }
 
-        @media (max-width: 720px) {
+        @media (max-width: 768px) {
             .topbar-left { gap: 12px; }
             .topbar-nav { gap: 12px; }
             .nav-link { font-size: 0.84rem; }
@@ -430,7 +431,7 @@
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(18, 21, 27, 0.88);
+            background: rgba(20, 23, 29, 0.88);
             border: 1px solid var(--border-subtle);
             border-radius: 999px;
             padding: 7px 14px;
@@ -449,7 +450,7 @@
         }
 
         .stat-pill .accent-pink {
-            color: #F472B6;
+            color: var(--soft-pink);
             font-weight: 700;
         }
 
@@ -502,6 +503,25 @@
             gap: 8px;
         }
 
+        @media (max-width: 768px) {
+            .admin-toolbar-inner {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            .admin-toolbar-actions {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                gap: 8px;
+            }
+            .admin-toolbar-actions .btn {
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+            }
+        }
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -538,16 +558,11 @@
             border-color: var(--border-strong);
         }
 
-        .btn-amber {
-            background: rgba(245, 158, 11, 0.14);
-            color: #FCD34D;
-            border-color: rgba(245, 158, 11, 0.4);
-        }
-
         .btn-pink {
-            background: rgba(255, 0, 127, 0.15);
+            background: rgba(255, 0, 127, 0.18);
             color: #F9A8D4;
-            border-color: rgba(255, 0, 127, 0.45);
+            border-color: rgba(255, 0, 127, 0.55);
+            border-radius: 9999px;
         }
 
         .btn-pink-solid {
@@ -575,7 +590,7 @@
         .calendar-box {
             position: relative;
             background: var(--surface-calendar);
-            border: 2.5px solid var(--lime);
+            border: 2px solid var(--lime);
             border-radius: 26px;
             padding: 38px 22px 16px;
             box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
@@ -843,10 +858,6 @@
             width: 220px;
         }
 
-        @media (max-width: 640px) {
-            .search-input { width: 100%; }
-        }
-
         .mode-group {
             height: 40px;
             box-sizing: border-box;
@@ -880,6 +891,32 @@
             font-weight: 800;
         }
 
+        @media (max-width: 768px) {
+            .controls-bar {
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 10px;
+            }
+            .search-input,
+            .controls-bar .select-control {
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            .mode-group {
+                display: flex;
+                width: 100%;
+                max-width: 100%;
+                box-sizing: border-box;
+            }
+            .mode-btn {
+                flex: 1;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+
         /* =====================================================================
            LEADERBOARD TABLE
            ===================================================================== */
@@ -893,6 +930,7 @@
 
         .table-scroll {
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .table-scroll::-webkit-scrollbar {
@@ -965,10 +1003,37 @@
             padding-left: 16px;
         }
 
-        table.leaderboard th:nth-child(n+4):nth-child(-n+9),
-        table.leaderboard td:nth-child(n+4):nth-child(-n+9) {
+        table.leaderboard th.col-round,
+        table.leaderboard td.col-round {
             min-width: 106px;
             text-align: center;
+        }
+
+        /* Responsive League Pts Column Placement (Desktop far-right vs Mobile beside Benchmark) */
+        .col-pts-mobile {
+            display: none;
+        }
+
+        .col-pts-desktop {
+            display: table-cell;
+        }
+
+        @media (max-width: 768px) {
+            .col-pts-mobile {
+                display: table-cell;
+            }
+            .col-pts-desktop {
+                display: none;
+            }
+            table.leaderboard th,
+            table.leaderboard td {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+            table.leaderboard th.col-athlete,
+            table.leaderboard td.col-athlete {
+                padding-left: 12px;
+            }
         }
 
         .rank-badge {
@@ -1062,7 +1127,7 @@
             color: #CBD5E1;
         }
 
-        /* Round Cells */
+        /* Uniform Round Result Cells */
         .round-cell {
             width: 98px;
             height: 60px;
@@ -1135,7 +1200,7 @@
             font-weight: 700;
             line-height: 1.1;
             white-space: nowrap;
-            color: #F472B6;
+            color: var(--soft-pink);
             letter-spacing: -0.01em;
         }
 
@@ -1165,6 +1230,31 @@
         .empty-state-sub {
             font-size: 0.85rem;
             color: var(--text-muted);
+        }
+
+        /* Mobile-only scroll hint below League Leaderboard */
+        .mobile-scroll-hint {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-scroll-hint {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                margin-top: 14px;
+                padding: 8px 14px;
+                color: #C6FF00;
+                font-size: 0.875rem;
+                font-weight: 700;
+                letter-spacing: 0.02em;
+            }
+
+            .mobile-scroll-hint svg {
+                flex-shrink: 0;
+                color: #C6FF00;
+            }
         }
 
         /* =====================================================================
@@ -1204,7 +1294,7 @@
         }
 
         .rule-card.is-wango .rule-card-title {
-            color: #F472B6;
+            color: var(--soft-pink);
         }
 
         .rule-list {
@@ -1223,36 +1313,47 @@
         /* =====================================================================
            FLYER FOOTER BANNER
            ===================================================================== */
-        .flyer-footer {
+        .site-footer {
             position: relative;
             z-index: 2;
             border-top: 1px solid var(--border-subtle);
-            background: linear-gradient(180deg, rgba(18, 21, 27, 0.55) 0%, #080A0C 100%);
+            background: linear-gradient(180deg, rgba(20, 23, 29, 0.55) 0%, #080A0C 100%);
             padding: 28px 18px 34px;
             text-align: center;
         }
 
-        .footer-inner {
+        .footer-row {
             max-width: 820px;
             margin: 0 auto;
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: row;
             align-items: center;
             justify-content: center;
-            gap: 16px;
+            gap: 18px;
+        }
+
+        .footer-icon {
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            color: var(--lime);
         }
 
         .footer-tagline {
+            margin: 0;
             font-style: italic;
             font-weight: 700;
-            font-size: clamp(0.9rem, 2vw, 1.05rem);
-            color: var(--text-white);
+            color: #FFFFFF;
+            font-size: 1.05rem;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
             letter-spacing: 0.01em;
         }
 
-        .footer-tagline .dot {
+        .footer-dot {
             color: var(--lime);
-            margin: 0 8px;
         }
 
         .footer-swoosh {
@@ -1261,13 +1362,47 @@
             margin-top: 16px;
         }
 
+        @media (max-width: 768px) {
+            .site-footer {
+                padding: 22px 12px 26px;
+            }
+            .footer-row {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+                padding: 0 12px;
+            }
+            .footer-icon {
+                width: 28px;
+                height: 28px;
+                flex-shrink: 0;
+            }
+            .footer-tagline {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 2px;
+                font-size: 0.9rem;
+                line-height: 1.3;
+            }
+            .footer-dot {
+                display: none;
+            }
+            .footer-swoosh {
+                margin-top: 12px;
+            }
+        }
+
         /* =====================================================================
            MODALS & TOAST
            ===================================================================== */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            z-index: 50;
+            z-index: 60;
             background: rgba(0, 0, 0, 0.78);
             backdrop-filter: blur(4px);
             display: flex;
@@ -1532,7 +1667,7 @@
             position: fixed;
             bottom: 20px;
             right: 20px;
-            z-index: 60;
+            z-index: 70;
             max-width: 340px;
             background: var(--surface-elevated);
             color: var(--text-white);
@@ -1714,7 +1849,7 @@
         </section>
 
         <!-- =====================================================================
-             LEADERBOARD SECTION (NO GENDER / CATEGORY ANYWHERE)
+             LEADERBOARD SECTION
              ===================================================================== -->
         <section id="leaderboard" class="section" aria-label="League Leaderboard">
             <div class="section-head">
@@ -1727,7 +1862,8 @@
 
                     <select id="sort-select" class="select-control" aria-label="Sort leaderboard">
                         <option value="standing">Sort: League Standing</option>
-                        <option value="runs">Sort: Total Runs</option>
+                        <option value="fastest">Sort: Fastest Adjusted</option>
+                        <option value="runs">Sort: Most Runs</option>
                         <option value="name">Sort: Name A–Z</option>
                     </select>
 
@@ -1747,19 +1883,28 @@
                                 <th style="width: 54px;">Pos</th>
                                 <th class="col-athlete">Athlete</th>
                                 <th>Benchmark</th>
-                                <th>R1<span class="sub-date">9 Jan</span></th>
-                                <th>R2<span class="sub-date">16 Jan</span></th>
-                                <th>R3<span class="sub-date">30 Jan</span></th>
-                                <th>R4<span class="sub-date">13 Feb</span></th>
-                                <th>R5<span class="sub-date">6 Mar</span></th>
-                                <th>R6<span class="sub-date">13 Mar</span></th>
+                                <th class="col-pts-mobile">League Pts</th>
+                                <th class="col-round">R1<span class="sub-date">9 Jan</span></th>
+                                <th class="col-round">R2<span class="sub-date">16 Jan</span></th>
+                                <th class="col-round">R3<span class="sub-date">30 Jan</span></th>
+                                <th class="col-round">R4<span class="sub-date">13 Feb</span></th>
+                                <th class="col-round">R5<span class="sub-date">6 Mar</span></th>
+                                <th class="col-round">R6<span class="sub-date">13 Mar</span></th>
                                 <th>Runs</th>
-                                <th>League Pts</th>
+                                <th class="col-pts-desktop">League Pts</th>
                             </tr>
                         </thead>
                         <tbody id="leaderboard-body"></tbody>
                     </table>
                 </div>
+            </div>
+
+            <div class="mobile-scroll-hint" aria-hidden="true">
+                <span>Scroll right to see results</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="m13 6 6 6-6 6"></path>
+                </svg>
             </div>
         </section>
 
@@ -1790,7 +1935,7 @@
                 <div class="rule-card">
                     <h3 class="rule-card-title">2. Course-Adjusted Benchmarks</h3>
                     <ul class="rule-list">
-                        <li>Every parkrun venue has a <strong>course difficulty factor</strong> to level the playing field across all 6 courses.</li>
+                        <li>Every parkrun venue has a <strong>course difficulty multiplier</strong> to level the playing field across all 6 courses.</li>
                         <li>Your <strong>starting benchmark</strong> is the faster of your <strong>first league run</strong> (course-adjusted) or your <strong>3-month pre-league 5K best</strong>.</li>
                     </ul>
                 </div>
@@ -1806,9 +1951,9 @@
 
                 <!-- Card 4: Biggest Improvement Bonus -->
                 <div class="rule-card">
-                    <h3 class="rule-card-title">4. Biggest Improvement (+10%)</h3>
+                    <h3 class="rule-card-title">4. Biggest Improvement (+10 Pts)</h3>
                     <ul class="rule-list">
-                        <li>At each round, the athlete achieving the <strong>largest percentage improvement</strong> over their benchmark earns an extra <strong>+10% round bonus</strong>.</li>
+                        <li>At each round, the athlete achieving the <strong>largest percentage improvement</strong> over their benchmark earns an extra <strong>+10 point bonus</strong>.</li>
                         <li>Rewards big breakthroughs regardless of finishing pace.</li>
                     </ul>
                 </div>
@@ -1824,7 +1969,7 @@
 
                 <!-- Card 6: The Wicked Wango Card -->
                 <div class="rule-card is-wango">
-                    <h3 class="rule-card-title">🃏 The Wicked Wango Card (+5 Pts)</h3>
+                    <h3 class="rule-card-title">🃏 The Wicked Wango Card</h3>
                     <ul class="rule-list">
                         <li>Attend <strong>all 6 out of 6</strong> winter fixtures (run, volunteer, or support) to unlock the <strong>Wicked Wango Card</strong>.</li>
                         <li>Automatically awards a <strong>+5 point bonus</strong> straight onto your final league total!</li>
@@ -1837,10 +1982,10 @@
     <!-- =====================================================================
          FLYER FOOTER BANNER
          ===================================================================== -->
-    <footer class="flyer-footer">
-        <div class="footer-inner">
+    <footer class="site-footer">
+        <div class="footer-row">
             <!-- Steaming Neon-Lime Coffee Cup SVG -->
-            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#C6FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="footer-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 12C16 9 18 8 18 5"></path>
                 <path d="M23 12C23 9 25 8 25 5"></path>
                 <path d="M30 12C30 9 32 8 32 5"></path>
@@ -1850,11 +1995,13 @@
             </svg>
 
             <p class="footer-tagline">
-                All abilities welcome<span class="dot">&bull;</span>Coffee, cake &amp; banter encouraged
+                <span class="footer-part">All abilities welcome</span>
+                <span class="footer-dot" aria-hidden="true">&bull;</span>
+                <span class="footer-part">Coffee, cake &amp; banter encouraged</span>
             </p>
 
             <!-- Neon-Lime Cake Slice SVG -->
-            <svg width="38" height="38" viewBox="0 0 48 48" fill="none" stroke="#C6FF00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="footer-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 24L32 14L40 24V38H8V24Z"></path>
                 <line x1="8" y1="31" x2="40" y2="31"></line>
                 <circle cx="28" cy="11" r="3.5"></circle>
@@ -1879,7 +2026,7 @@
             </div>
             <form class="modal-body" onsubmit="handleAdminPinSubmit(event)">
                 <p style="font-size: 0.86rem; color: #CBD5E1;">
-                    Enter your Admin PIN to log race results, manager athletes and adjust course factors
+                    Enter your Admin PIN (default <strong style="color: var(--lime); font-family: var(--font-mono);">2027</strong>) to log race results, manage athletes, and adjust course difficulty.
                 </p>
                 <div>
                     <label for="admin-pin-input" class="field-label">Admin PIN</label>
@@ -1902,7 +2049,7 @@
     <div id="athlete-modal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div class="modal-head">
-                <h3 id="athlete-modal-title" class="modal-title">Add Athlete</h3>
+                <h3 id="athlete-modal-title" class="modal-title">New Athlete</h3>
                 <button type="button" class="modal-close" onclick="closeModal('athlete-modal')" aria-label="Close">&#10005;</button>
             </div>
             <form class="modal-body" onsubmit="handleAthleteSubmit(event)">
@@ -1917,7 +2064,7 @@
                     <p class="field-hint">Auto-uppercased (optional).</p>
                 </div>
                 <div>
-                    <label for="athlete-best-input" class="field-label">3-Month Pre-League Best (MM:SS, optional)</label>
+                    <label for="athlete-best-input" class="field-label">Starting 5K Benchmark (MM:SS, optional)</label>
                     <input type="text" id="athlete-best-input" class="field-input is-mono" placeholder="e.g. 24:30" />
                     <p class="field-hint">Faster of this time or their 1st league run becomes their starting benchmark.</p>
                 </div>
@@ -1934,12 +2081,12 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: LOG / EDIT ROUND RESULT (DYNAMIC DELETE RESULT)
+         MODAL 3: LOG / EDIT ROUND RESULT
          ===================================================================== -->
     <div id="result-modal" class="modal-backdrop hidden">
         <div class="modal-card">
             <div class="modal-head">
-                <h3 id="result-modal-title" class="modal-title">Log Round Result</h3>
+                <h3 id="result-modal-title" class="modal-title">Log Result</h3>
                 <button type="button" class="modal-close" onclick="closeModal('result-modal')" aria-label="Close">&#10005;</button>
             </div>
             <form class="modal-body" onsubmit="handleResultSubmit(event)">
@@ -1954,16 +2101,16 @@
                 <div>
                     <label class="field-label">Participation Type</label>
                     <div class="activity-grid">
-                        <button type="button" id="act-run" class="activity-btn is-active" onclick="setActivityType('run')">🏃 Ran 5K</button>
-                        <button type="button" id="act-volunteer" class="activity-btn" onclick="setActivityType('volunteer')">🦺 Volunteered</button>
-                        <button type="button" id="act-spectate" class="activity-btn" onclick="setActivityType('spectate')">📣 Spectated</button>
+                        <button type="button" id="act-run" class="activity-btn is-active" onclick="setActivityType('run')">🏃 Run</button>
+                        <button type="button" id="act-volunteer" class="activity-btn" onclick="setActivityType('volunteer')">🦺 Volunteer</button>
+                        <button type="button" id="act-spectate" class="activity-btn" onclick="setActivityType('spectate')">📣 Spectate</button>
                     </div>
                 </div>
                 <div id="result-time-group">
                     <label for="result-time-input" class="field-label">Finish Time (MM:SS)</label>
                     <input type="text" id="result-time-input" class="field-input is-mono" placeholder="e.g. 23:45" oninput="updateAdjustedPreview()" />
                     <div class="adj-preview">
-                        <span>Course-Adjusted (<span id="preview-factor-label">&times;0.985</span>)</span>
+                        <span>Course-Adjusted (Difficulty <span id="preview-factor-label">1.00</span>)</span>
                         <strong id="preview-adj-time">&mdash;</strong>
                     </div>
                 </div>
@@ -1990,14 +2137,14 @@
             </div>
             <form class="modal-body" onsubmit="handleCourseFactorsSubmit(event)">
                 <p style="font-size: 0.78rem; color: var(--text-muted);">
-                    Course-Adjusted Time = Raw Time &times; Factor (0.800&ndash;1.100). Lower factors reward tougher or hillier courses.
+                    Course-Adjusted Time = Raw Time &divide; Course Difficulty (0.80&ndash;1.30). Higher multipliers reward tougher or hillier courses.
                 </p>
                 <div id="course-factors-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
                 <div class="modal-foot">
                     <button type="button" class="btn btn-dark" onclick="resetDefaultFactors()">Reset Defaults</button>
                     <div class="modal-foot-right">
                         <button type="button" class="btn btn-ghost" onclick="closeModal('course-factors-modal')">Cancel</button>
-                        <button type="submit" class="btn btn-lime">Save Factors</button>
+                        <button type="submit" class="btn btn-lime">Save Difficulty</button>
                     </div>
                 </div>
             </form>
@@ -2075,6 +2222,7 @@
             const GET_URL = `${DOC_BASE}?key=${API_KEY}`;
             const PATCH_URL = `${DOC_BASE}?updateMask.fieldPaths=dataJson&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=athleteCount&key=${API_KEY}`;
             const CACHE_KEY = 'velo_league_2027_cache';
+            const ADMIN_SESSION_KEY = 'velo_league_2027_admin_unlocked';
             const TIMEOUT_MS = 6000;
 
             const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
@@ -2088,12 +2236,12 @@ service cloud.firestore {
 
             // 2. EXACT 2027 CALENDAR (ZERO HARDCODED SAMPLE ATHLETES)
             const DEFAULT_EVENTS = [
-                { id: 1, date: '9 January', shortDate: '9 Jan', venue: 'Greenham Common', factor: 0.985, completed: false },
-                { id: 2, date: '16 January', shortDate: '16 Jan', venue: 'Basingstoke', factor: 0.975, completed: false },
-                { id: 3, date: '30 January', shortDate: '30 Jan', venue: 'Andover', factor: 0.980, completed: false },
-                { id: 4, date: '13 February', shortDate: '13 Feb', venue: 'Church Mead, Amersham', factor: 0.945, completed: false },
-                { id: 5, date: '6 March', shortDate: '6 Mar', venue: 'Dinton Pastures', factor: 0.995, completed: false },
-                { id: 6, date: '13 March', shortDate: '13 Mar', venue: 'Higginson, Marlow', factor: 0.990, completed: false }
+                { id: 1, isoDate: '2027-01-09', date: '9 January', shortDate: '9 Jan', venue: 'Greenham Common', difficulty: 1.00, completed: false },
+                { id: 2, isoDate: '2027-01-16', date: '16 January', shortDate: '16 Jan', venue: 'Basingstoke', difficulty: 1.00, completed: false },
+                { id: 3, isoDate: '2027-01-30', date: '30 January', shortDate: '30 Jan', venue: 'Andover', difficulty: 1.00, completed: false },
+                { id: 4, isoDate: '2027-02-13', date: '13 February', shortDate: '13 Feb', venue: 'Church Mead, Amersham', difficulty: 1.00, completed: false },
+                { id: 5, isoDate: '2027-03-06', date: '6 March', shortDate: '6 Mar', venue: 'Dinton Pastures', difficulty: 1.00, completed: false },
+                { id: 6, isoDate: '2027-03-13', date: '13 March', shortDate: '13 Mar', venue: 'Higginson, Marlow', difficulty: 1.00, completed: false }
             ];
 
             function cloneDefaultEvents() {
@@ -2107,8 +2255,23 @@ service cloud.firestore {
                 athletes: []
             };
 
+            function getSavedAdminSession() {
+                try {
+                    return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+                } catch (e) {
+                    return false;
+                }
+            }
+
+            function setSavedAdminSession(val) {
+                try {
+                    if (val) sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+                    else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+                } catch (e) {}
+            }
+
             const ui = {
-                isAdmin: false,
+                isAdmin: getSavedAdminSession(),
                 searchQuery: '',
                 sortBy: 'standing',
                 displayMode: 'both', // 'both' | 'points' | 'times'
@@ -2119,7 +2282,6 @@ service cloud.firestore {
                 latencyMs: null,
                 lastSync: null,
                 lastError: '',
-                clearArmed: false,
                 toastTimer: null
             };
 
@@ -2172,6 +2334,7 @@ service cloud.firestore {
             }
 
             // 5. EXACT SCORING ENGINE
+            // Course-adjusted time = rawTimeSeconds / courseDifficulty
             function computeStandings() {
                 const records = leagueData.athletes.map(ath => {
                     const preBest = parseTime(ath.preLeagueBest || '');
@@ -2183,7 +2346,7 @@ service cloud.firestore {
                         if (res && res.type === 'run') {
                             const rawSec = parseTime(res.time || '');
                             if (rawSec !== null) {
-                                firstRunAdj = rawSec * ev.factor;
+                                firstRunAdj = rawSec / (ev.difficulty || 1.0);
                                 break;
                             }
                         }
@@ -2213,7 +2376,7 @@ service cloud.firestore {
                             rawSec = parseTime(res.time || '');
                             if (rawSec !== null) {
                                 runCount += 1;
-                                adjSec = rawSec * ev.factor;
+                                adjSec = rawSec / (ev.difficulty || 1.0);
 
                                 if (currentBest !== null && adjSec < currentBest - 0.0001) {
                                     sbBonus = 5;
@@ -2251,7 +2414,7 @@ service cloud.firestore {
                     };
                 });
 
-                // Award +10 Biggest % Improvement per round (including exact ties)
+                // Award +10 pts per round to runner(s) achieving highest % improvement over prior benchmark/best
                 leagueData.events.forEach(ev => {
                     let maxImp = 0;
                     records.forEach(rec => {
@@ -2306,22 +2469,33 @@ service cloud.firestore {
                 return records;
             }
 
-            // 6. LOCAL CACHE & FIRESTORE REST PERSISTENCE
+            // 6. LOCAL CACHE & FIRESTORE REST PERSISTENCE ({ athletes, results, difficulties })
             function buildPayload() {
-                return {
-                    adminPin: leagueData.adminPin || '2027',
-                    events: leagueData.events.map(ev => ({
-                        id: ev.id,
-                        factor: Number(ev.factor),
-                        completed: Boolean(ev.completed)
-                    })),
-                    athletes: leagueData.athletes.map(a => ({
+                const difficulties = {};
+                const completedEvents = {};
+                leagueData.events.forEach(ev => {
+                    difficulties[ev.id] = Number(ev.difficulty || 1.0);
+                    completedEvents[ev.id] = Boolean(ev.completed);
+                });
+
+                const resultsMap = {};
+                const athletesList = leagueData.athletes.map(a => {
+                    resultsMap[a.id] = a.results || {};
+                    return {
                         id: String(a.id),
                         name: String(a.name),
                         parkrunId: String(a.parkrunId || '').toUpperCase(),
                         preLeagueBest: String(a.preLeagueBest || ''),
                         results: a.results || {}
-                    }))
+                    };
+                });
+
+                return {
+                    adminPin: leagueData.adminPin || '2027',
+                    difficulties,
+                    completedEvents,
+                    results: resultsMap,
+                    athletes: athletesList
                 };
             }
 
@@ -2330,26 +2504,52 @@ service cloud.firestore {
                 if (typeof parsed.adminPin === 'string' && parsed.adminPin.length >= 4) {
                     leagueData.adminPin = parsed.adminPin;
                 }
-                if (Array.isArray(parsed.events)) {
-                    leagueData.events = DEFAULT_EVENTS.map(defEv => {
+
+                // Restore difficulties & completed states (supporting both new difficulties map & legacy events array)
+                leagueData.events = DEFAULT_EVENTS.map(defEv => {
+                    let diff = defEv.difficulty;
+                    let done = false;
+
+                    if (parsed.difficulties && typeof parsed.difficulties === 'object') {
+                        const rawDiff = Number(parsed.difficulties[defEv.id]);
+                        if (!isNaN(rawDiff) && rawDiff >= 0.8 && rawDiff <= 1.3) {
+                            diff = rawDiff;
+                        }
+                    }
+                    if (parsed.completedEvents && typeof parsed.completedEvents === 'object') {
+                        done = Boolean(parsed.completedEvents[defEv.id]);
+                    }
+
+                    if (Array.isArray(parsed.events)) {
                         const match = parsed.events.find(e => Number(e.id) === defEv.id);
-                        return {
-                            ...defEv,
-                            factor: (match && typeof match.factor === 'number' && match.factor >= 0.8 && match.factor <= 1.1) ? match.factor : defEv.factor,
-                            completed: match ? Boolean(match.completed) : false
-                        };
-                    });
-                }
+                        if (match) {
+                            if (typeof match.difficulty === 'number' && match.difficulty >= 0.8 && match.difficulty <= 1.3) {
+                                diff = match.difficulty;
+                            } else if (typeof match.factor === 'number' && match.factor >= 0.8 && match.factor <= 1.3) {
+                                diff = match.factor;
+                            }
+                            if (typeof match.completed === 'boolean') {
+                                done = match.completed;
+                            }
+                        }
+                    }
+
+                    return { ...defEv, difficulty: diff, completed: done };
+                });
+
                 if (Array.isArray(parsed.athletes)) {
                     leagueData.athletes = parsed.athletes.map(a => {
+                        const athId = String(a.id || ('ath_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)));
                         let preBest = typeof a.preLeagueBest === 'string' ? a.preLeagueBest : '';
                         if (!preBest && typeof a.preLeagueBestSec === 'number' && a.preLeagueBestSec > 0) {
                             preBest = formatTime(a.preLeagueBestSec);
                         }
+
+                        const sourceResults = (parsed.results && parsed.results[athId]) || a.results || {};
                         const normResults = {};
-                        if (a.results && typeof a.results === 'object') {
-                            Object.keys(a.results).forEach(k => {
-                                const r = a.results[k];
+                        if (sourceResults && typeof sourceResults === 'object') {
+                            Object.keys(sourceResults).forEach(k => {
+                                const r = sourceResults[k];
                                 if (!r) return;
                                 let timeStr = typeof r.time === 'string' ? r.time : '';
                                 if (!timeStr && typeof r.rawSec === 'number' && r.rawSec > 0) {
@@ -2358,8 +2558,9 @@ service cloud.firestore {
                                 normResults[k] = { type: r.type || 'run', time: timeStr };
                             });
                         }
+
                         return {
-                            id: String(a.id || ('ath_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+                            id: athId,
                             name: String(a.name || 'Unnamed Athlete'),
                             parkrunId: String(a.parkrunId || '').toUpperCase(),
                             preLeagueBest: preBest,
@@ -2432,7 +2633,6 @@ service cloud.firestore {
                         const errBody = await res.json().catch(() => ({}));
                         const errMsg = (errBody && errBody.error && errBody.error.message) ? errBody.error.message : `HTTP ${res.status}`;
 
-                        // 404 on document means DB is reachable and ready for first Admin save
                         if (res.status === 404 && !errMsg.toLowerCase().includes('database (default) does not exist')) {
                             ui.lastSync = new Date().toLocaleTimeString();
                             setCloudStatus('connected', 'Cloud Sync', `Connected (${ms}ms). Ready for first Admin save.`, '');
@@ -2504,7 +2704,7 @@ service cloud.firestore {
                 const diagTitle = document.getElementById('diag-status-title');
                 diagTitle.textContent = ui.cloudTitle;
                 diagTitle.style.color = ui.cloudState === 'connected' ? 'var(--lime)'
-                    : ui.cloudState === 'offline' ? '#F472B6' : 'var(--amber)';
+                    : ui.cloudState === 'offline' ? 'var(--soft-pink)' : 'var(--amber)';
 
                 document.getElementById('diag-status-detail').textContent = ui.cloudDetail;
                 document.getElementById('diag-latency').textContent = ui.latencyMs !== null ? `${ui.latencyMs} ms` : '—';
@@ -2512,7 +2712,7 @@ service cloud.firestore {
 
                 const errEl = document.getElementById('diag-last-error');
                 errEl.textContent = ui.lastError || 'None';
-                errEl.style.color = ui.lastError ? '#F472B6' : 'var(--text-muted)';
+                errEl.style.color = ui.lastError ? 'var(--soft-pink)' : 'var(--text-muted)';
             }
 
             function renderAdminUI() {
@@ -2574,7 +2774,7 @@ service cloud.firestore {
                                 <div>
                                     <div class="fixture-title">${escapeHtml(ev.date)} &ndash; ${escapeHtml(ev.venue)}</div>
                                     <div class="fixture-meta">
-                                        <span class="factor-chip">&times;${ev.factor.toFixed(3)}</span>
+                                        <span class="factor-chip">Difficulty ${ev.difficulty.toFixed(2)}</span>
                                         <span>${turnout} ${turnout === 1 ? 'attendee' : 'attendees'}</span>
                                     </div>
                                 </div>
@@ -2597,6 +2797,12 @@ service cloud.firestore {
 
                 if (ui.sortBy === 'runs') {
                     rows = [...rows].sort((a, b) => b.runCount - a.runCount || b.leaguePts - a.leaguePts);
+                } else if (ui.sortBy === 'fastest') {
+                    rows = [...rows].sort((a, b) => {
+                        const aBest = a.startingBenchmark !== null ? a.startingBenchmark : Infinity;
+                        const bBest = b.startingBenchmark !== null ? b.startingBenchmark : Infinity;
+                        return aBest - bBest || b.leaguePts - a.leaguePts;
+                    });
                 } else if (ui.sortBy === 'name') {
                     rows = [...rows].sort((a, b) => a.athlete.name.localeCompare(b.athlete.name));
                 }
@@ -2604,7 +2810,7 @@ service cloud.firestore {
                 if (rows.length === 0) {
                     tbody.innerHTML = `
                         <tr>
-                            <td colspan="11">
+                            <td colspan="12">
                                 <div class="empty-state">
                                     <div class="empty-state-title">
                                         ${leagueData.athletes.length === 0 ? 'No Athletes Registered Yet' : 'No Matching Athletes'}
@@ -2644,7 +2850,7 @@ service cloud.firestore {
                         const editCls = ui.isAdmin ? 'is-editable' : '';
 
                         if (!r) {
-                            return `<td><div ${clickAttr} class="round-cell is-empty ${editCls}">&mdash;</div></td>`;
+                            return `<td class="col-round"><div ${clickAttr} class="round-cell is-empty ${editCls}">&mdash;</div></td>`;
                         }
 
                         const modeCls = `mode-${r.countMode}`;
@@ -2669,7 +2875,7 @@ service cloud.firestore {
                         if (r.impBonus > 0) tags.push('+10% IMP');
                         const bonusHtml = tags.length ? `<span class="cell-bonus">${tags.join(' • ')}</span>` : '';
 
-                        return `<td><div ${clickAttr} class="round-cell ${modeCls} ${editCls}">${contentHtml}${bonusHtml}</div></td>`;
+                        return `<td class="col-round"><div ${clickAttr} class="round-cell ${modeCls} ${editCls}">${contentHtml}${bonusHtml}</div></td>`;
                     }).join('');
 
                     return `
@@ -2680,11 +2886,12 @@ service cloud.firestore {
                                 <div class="athlete-pills">${barcodePill}${eligPill}${wangoPill}</div>
                             </td>
                             <td class="mono-val">${formatTime(rec.startingBenchmark)}</td>
+                            <td class="col-pts-mobile"><span class="total-pts">${rec.leaguePts}</span></td>
                             ${roundCells}
                             <td style="font-size: 0.8rem; font-weight: 700; color: #CBD5E1;">
                                 ${rec.runCount} <span style="color: var(--text-dim); font-weight: 400;">(${rec.attendedCount}/6)</span>
                             </td>
-                            <td><span class="total-pts">${rec.leaguePts}</span></td>
+                            <td class="col-pts-desktop"><span class="total-pts">${rec.leaguePts}</span></td>
                         </tr>
                     `;
                 }).join('');
@@ -2728,6 +2935,7 @@ service cloud.firestore {
                 const errEl = document.getElementById('admin-pin-error');
                 if (entered === leagueData.adminPin) {
                     ui.isAdmin = true;
+                    setSavedAdminSession(true);
                     closeModal('admin-pin-modal');
                     renderAll();
                     showToast('Admin mode unlocked');
@@ -2739,7 +2947,7 @@ service cloud.firestore {
 
             window.lockAdminMode = function () {
                 ui.isAdmin = false;
-                ui.clearArmed = false;
+                setSavedAdminSession(false);
                 renderAll();
                 showToast('Admin mode locked');
             };
@@ -2775,7 +2983,7 @@ service cloud.firestore {
                     delBtn.classList.remove('hidden');
                 } else {
                     editIdEl.value = '';
-                    titleEl.textContent = 'Add Athlete';
+                    titleEl.textContent = 'New Athlete';
                     nameEl.value = '';
                     barcodeEl.value = '';
                     bestEl.value = '';
@@ -2799,7 +3007,7 @@ service cloud.firestore {
                     return;
                 }
                 if (bestStr && parseTime(bestStr) === null) {
-                    errEl.textContent = 'Please enter 3-Month Pre-League Best in MM:SS format (e.g. 24:30).';
+                    errEl.textContent = 'Please enter Starting 5K Benchmark in MM:SS format (e.g. 24:30).';
                     errEl.classList.remove('hidden');
                     return;
                 }
@@ -2874,12 +3082,12 @@ service cloud.firestore {
                 const timeInput = document.getElementById('result-time-input');
 
                 if (existing) {
-                    titleEl.textContent = 'Edit Round Result';
+                    titleEl.textContent = 'Edit Result';
                     delBtn.classList.remove('hidden');
                     window.setActivityType(existing.type || 'run');
                     timeInput.value = existing.time || '';
                 } else {
-                    titleEl.textContent = 'Log Round Result';
+                    titleEl.textContent = 'Log Result';
                     delBtn.classList.add('hidden');
                     window.setActivityType('run');
                     timeInput.value = '';
@@ -2898,10 +3106,10 @@ service cloud.firestore {
             window.updateAdjustedPreview = function () {
                 const evId = Number(document.getElementById('result-event-select').value);
                 const ev = leagueData.events.find(e => e.id === evId);
-                const factor = ev ? ev.factor : 1.0;
-                document.getElementById('preview-factor-label').textContent = `×${factor.toFixed(3)}`;
+                const diff = ev ? (ev.difficulty || 1.0) : 1.0;
+                document.getElementById('preview-factor-label').textContent = diff.toFixed(2);
                 const sec = parseTime(document.getElementById('result-time-input').value);
-                document.getElementById('preview-adj-time').textContent = sec !== null ? formatTime(sec * factor) : '—';
+                document.getElementById('preview-adj-time').textContent = sec !== null ? formatTime(sec / diff) : '—';
             };
 
             window.handleResultSubmit = function (e) {
@@ -2941,7 +3149,7 @@ service cloud.firestore {
                 saveToCloud(true);
             };
 
-            // Course Factors Modal
+            // Course Difficulty Modal
             window.openCourseFactorsModal = function () {
                 if (!ui.isAdmin) return;
                 const list = document.getElementById('course-factors-list');
@@ -2952,7 +3160,7 @@ service cloud.firestore {
                             <input type="checkbox" id="cf-done-${ev.id}" ${ev.completed ? 'checked' : ''} />
                             Completed
                         </label>
-                        <input type="number" step="0.005" min="0.800" max="1.100" id="cf-val-${ev.id}" class="factor-num" value="${ev.factor.toFixed(3)}" required />
+                        <input type="number" step="0.01" min="0.80" max="1.30" id="cf-val-${ev.id}" class="factor-num" value="${(ev.difficulty || 1.0).toFixed(2)}" required />
                     </div>
                 `).join('');
                 openModal('course-factors-modal');
@@ -2961,7 +3169,7 @@ service cloud.firestore {
             window.resetDefaultFactors = function () {
                 DEFAULT_EVENTS.forEach(ev => {
                     const inp = document.getElementById('cf-val-' + ev.id);
-                    if (inp) inp.value = ev.factor.toFixed(3);
+                    if (inp) inp.value = ev.difficulty.toFixed(2);
                 });
             };
 
@@ -2969,36 +3177,10 @@ service cloud.firestore {
                 e.preventDefault();
                 leagueData.events.forEach(ev => {
                     const val = parseFloat(document.getElementById('cf-val-' + ev.id).value);
-                    if (!isNaN(val) && val >= 0.8 && val <= 1.1) ev.factor = val;
+                    if (!isNaN(val) && val >= 0.8 && val <= 1.3) ev.difficulty = val;
                     ev.completed = Boolean(document.getElementById('cf-done-' + ev.id).checked);
                 });
                 closeModal('course-factors-modal');
-                renderAll();
-                saveToCloud(true);
-            };
-
-            // Clear Results (2-click safe confirm)
-            window.handleClearResultsClick = function () {
-                if (!ui.isAdmin) return;
-                const btn = document.getElementById('clear-results-btn');
-                if (!ui.clearArmed) {
-                    ui.clearArmed = true;
-                    btn.textContent = 'Confirm Clear All?';
-                    btn.className = 'btn btn-pink-solid';
-                    setTimeout(() => {
-                        if (ui.clearArmed) {
-                            ui.clearArmed = false;
-                            btn.textContent = 'Clear Results';
-                            btn.className = 'btn btn-amber';
-                        }
-                    }, 4000);
-                    return;
-                }
-                ui.clearArmed = false;
-                btn.textContent = 'Clear Results';
-                btn.className = 'btn btn-amber';
-                leagueData.athletes.forEach(a => { a.results = {}; });
-                leagueData.events.forEach(ev => { ev.completed = false; });
                 renderAll();
                 saveToCloud(true);
             };
