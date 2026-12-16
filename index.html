@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Velo Clinic — Winter Parkrun League 2027</title>
 
-    <!-- Google Fonts: Barlow Condensed (Heavy Italic Flyer Display), Montserrat (Geometric Logo), Inter (Crisp UI) -->
+    <!-- Google Fonts: Barlow Condensed (Display), Montserrat (Logo), Inter (UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -71,7 +71,7 @@
         }
 
         /* =====================================================================
-           FLYER CORNER GEOMETRY (TOP-LEFT & BOTTOM-RIGHT)
+           FLYER CORNER GEOMETRY
            ===================================================================== */
         .corner-top-left {
             position: fixed;
@@ -101,7 +101,7 @@
         }
 
         /* =====================================================================
-           STICKY MINIMAL TOP NAVIGATION BAR
+           STICKY MAIN HEADER
            ===================================================================== */
         .topbar {
             position: sticky;
@@ -230,7 +230,7 @@
             border: 1px solid var(--border-strong);
             background: var(--surface-elevated);
             color: var(--text-primary);
-            transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+            transition: background 0.18s ease, border-color 0.18s ease;
         }
 
         .status-pill:hover {
@@ -249,10 +249,10 @@
             color: #FCD34D;
         }
 
-        .status-pill.is-offline {
-            border-color: rgba(255, 0, 127, 0.5);
-            background: rgba(255, 0, 127, 0.14);
-            color: #F9A8D4;
+        .status-pill.is-local {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: rgba(245, 158, 11, 0.14);
+            color: #FCD34D;
         }
 
         .status-dot {
@@ -272,9 +272,9 @@
             animation: pulseDot 1.2s ease-in-out infinite;
         }
 
-        .status-pill.is-offline .status-dot {
-            background: var(--pink);
-            box-shadow: 0 0 8px var(--pink);
+        .status-pill.is-local .status-dot {
+            background: var(--amber);
+            box-shadow: 0 0 8px var(--amber);
         }
 
         @keyframes pulseDot {
@@ -329,133 +329,7 @@
         }
 
         /* =====================================================================
-           MAIN CONTAINER & HERO SECTION (FAITHFUL TO FLYER)
-           ===================================================================== */
-        .container {
-            position: relative;
-            z-index: 2;
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0 18px;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 36px 0 26px;
-        }
-
-        .hero-logo-wrap {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 14px;
-        }
-
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 6px;
-        }
-
-        .eyebrow-bar {
-            width: 38px;
-            height: 3.5px;
-            background: var(--lime);
-            border-radius: 999px;
-        }
-
-        .eyebrow-text {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-weight: 800;
-            font-size: clamp(1.25rem, 2.5vw, 1.65rem);
-            letter-spacing: 0.12em;
-            color: var(--text-white);
-            text-transform: uppercase;
-        }
-
-        .hero-title {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-weight: 900;
-            font-size: clamp(3rem, 8.2vw, 5.4rem);
-            line-height: 0.91;
-            letter-spacing: -0.01em;
-            text-transform: uppercase;
-            color: var(--text-white);
-            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
-        }
-
-        .hero-title .year {
-            color: var(--lime);
-        }
-
-        .hero-swoosh {
-            display: flex;
-            justify-content: center;
-            margin: 14px 0 12px;
-        }
-
-        .hero-pillars {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            font-style: italic;
-            font-weight: 700;
-            font-size: clamp(1rem, 2.2vw, 1.2rem);
-            color: var(--text-white);
-            letter-spacing: 0.02em;
-        }
-
-        .pillar-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--lime);
-        }
-
-        /* Compact Live Stat Pills */
-        .stat-pills {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 24px;
-        }
-
-        .stat-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(20, 23, 29, 0.88);
-            border: 1px solid var(--border-subtle);
-            border-radius: 999px;
-            padding: 7px 14px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .stat-pill strong {
-            color: var(--text-white);
-            font-weight: 700;
-        }
-
-        .stat-pill .accent-lime {
-            color: var(--lime);
-            font-weight: 800;
-        }
-
-        .stat-pill .accent-pink {
-            color: var(--soft-pink);
-            font-weight: 700;
-        }
-
-        /* =====================================================================
-           SECOND STICKY HEADER: ADMIN TOOLBAR (HIDDEN UNTIL UNLOCKED)
+           SECOND STICKY HEADER: ADMIN CONTROLS
            ===================================================================== */
         .admin-toolbar {
             position: sticky;
@@ -565,12 +439,6 @@
             border-radius: 9999px;
         }
 
-        .btn-pink-solid {
-            background: var(--pink);
-            color: var(--text-white);
-            font-weight: 800;
-        }
-
         .btn-ghost {
             background: transparent;
             color: var(--text-muted);
@@ -581,7 +449,132 @@
         }
 
         /* =====================================================================
-           CALENDAR SECTION (EXACT FLYER STYLE)
+           MAIN CONTAINER & HERO SECTION
+           ===================================================================== */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 36px 0 26px;
+        }
+
+        .hero-logo-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 6px;
+        }
+
+        .eyebrow-bar {
+            width: 38px;
+            height: 3.5px;
+            background: var(--lime);
+            border-radius: 999px;
+        }
+
+        .eyebrow-text {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-weight: 800;
+            font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+            letter-spacing: 0.12em;
+            color: var(--text-white);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-weight: 900;
+            font-size: clamp(3rem, 8.2vw, 5.4rem);
+            line-height: 0.91;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+            color: var(--text-white);
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-title .year {
+            color: var(--lime);
+        }
+
+        .hero-swoosh {
+            display: flex;
+            justify-content: center;
+            margin: 14px 0 12px;
+        }
+
+        .hero-pillars {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            color: var(--text-white);
+            letter-spacing: 0.02em;
+        }
+
+        .pillar-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--lime);
+        }
+
+        .stat-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(20, 23, 29, 0.88);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .stat-pill strong {
+            color: var(--text-white);
+            font-weight: 700;
+        }
+
+        .stat-pill .accent-lime {
+            color: var(--lime);
+            font-weight: 800;
+        }
+
+        .stat-pill .accent-pink {
+            color: var(--soft-pink);
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           CALENDAR SECTION
            ===================================================================== */
         .section {
             margin-bottom: 44px;
@@ -732,7 +725,6 @@
             border: 1px solid var(--border-subtle);
         }
 
-        /* Animated Radar Ping Dot for NEXT FIXTURE */
         .radar-wrap {
             position: relative;
             display: inline-flex;
@@ -835,10 +827,7 @@
         .select-control {
             -webkit-appearance: none;
             appearance: none;
-            height: 40px;
-            line-height: normal;
             padding: 0 36px 0 14px;
-            border-radius: 10px;
             cursor: pointer;
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
             background-repeat: no-repeat;
@@ -902,13 +891,11 @@
             .controls-bar .select-control {
                 width: 100%;
                 max-width: 100%;
-                box-sizing: border-box;
             }
             .mode-group {
                 display: flex;
                 width: 100%;
                 max-width: 100%;
-                box-sizing: border-box;
             }
             .mode-btn {
                 flex: 1;
@@ -1009,7 +996,7 @@
             text-align: center;
         }
 
-        /* Responsive League Pts Column Placement (Desktop far-right vs Mobile beside Benchmark) */
+        /* Responsive League Pts Column Placement */
         .col-pts-mobile {
             display: none;
         }
@@ -1018,7 +1005,7 @@
             display: table-cell;
         }
 
-        /* Solid neon-green header + subtle low-opacity neon-green body cells for LEAGUE PTS (desktop + mobile) */
+        /* Solid neon-green header + subtle green-tinted data cells */
         table.leaderboard th.col-pts-mobile,
         table.leaderboard th.col-pts-desktop {
             background: #C6FF00;
@@ -1149,7 +1136,7 @@
             color: #CBD5E1;
         }
 
-        /* Uniform Round Result Cells */
+        /* Uniform 98px x 60px Round Result Cells */
         .round-cell {
             width: 98px;
             height: 60px;
@@ -1254,7 +1241,6 @@
             color: var(--text-muted);
         }
 
-        /* Mobile-only scroll hint below League Leaderboard */
         .mobile-scroll-hint {
             display: none;
         }
@@ -1272,7 +1258,6 @@
                 font-weight: 700;
                 letter-spacing: 0.02em;
             }
-
             .mobile-scroll-hint svg {
                 flex-shrink: 0;
                 color: #C6FF00;
@@ -1641,7 +1626,7 @@
         }
 
         .factor-num {
-            width: 84px;
+            width: 78px;
             background: var(--surface-card);
             border: 1px solid var(--border-strong);
             border-radius: 8px;
@@ -1650,39 +1635,6 @@
             font-family: var(--font-mono);
             font-size: 0.78rem;
             color: var(--text-white);
-        }
-
-        .diag-box {
-            background: var(--bg-dark);
-            border: 1px solid var(--border-subtle);
-            border-radius: 14px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .diag-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            padding-top: 10px;
-            border-top: 1px solid var(--border-subtle);
-            font-size: 0.76rem;
-        }
-
-        .diag-label {
-            font-size: 0.64rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            margin-bottom: 2px;
-        }
-
-        .diag-val {
-            font-family: var(--font-mono);
-            color: #E2E8F0;
-            word-break: break-word;
         }
 
         .toast {
@@ -1704,37 +1656,29 @@
 </head>
 <body>
 
-    <!-- FLYER CORNER GEOMETRY: TOP-LEFT -->
+    <!-- FLYER CORNER GEOMETRY -->
     <svg class="corner-top-left" viewBox="0 0 240 180" fill="none" aria-hidden="true">
         <polygon points="0,0 135,0 0,88" fill="#C6FF00" />
         <polygon points="0,98 165,0 182,0 0,108" fill="#FF007F" />
         <polygon points="0,126 92,74 0,148" fill="#C6FF00" />
     </svg>
-
-    <!-- FLYER CORNER GEOMETRY: BOTTOM-RIGHT -->
     <svg class="corner-bottom-right" viewBox="0 0 260 150" fill="none" aria-hidden="true">
         <polygon points="260,150 95,150 260,55" fill="#C6FF00" />
         <polygon points="62,150 260,36 260,48 80,150" fill="#FF007F" />
     </svg>
 
     <!-- =====================================================================
-         MINIMAL STICKY TOP NAVIGATION BAR
+         STICKY MAIN HEADER
          ===================================================================== -->
     <header class="topbar">
         <div class="topbar-inner">
             <div class="topbar-left">
                 <a href="#top" class="brand-link" aria-label="Velo Clinic Winter Parkrun League 2027">
-                    <!-- Compact Velo Clinic Interlocking VC SVG Logo -->
                     <svg width="66" height="38" viewBox="0 0 210 118" fill="none" aria-hidden="true">
-                        <!-- Subtle Hot-Magenta Top-Right Crescent Arc -->
                         <path d="M148 10 C176 16, 194 38, 198 64" stroke="#FF007F" stroke-width="4.2" stroke-linecap="round" />
-                        <!-- White Circular Open C (Bottom-Left) -->
                         <path d="M89 87 A30 30 0 1 1 89 53" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" />
-                        <!-- Neon-Lime Tall Crisp V Overlapping Upper Interior of C -->
                         <path d="M24 14 L56 76 L88 14" stroke="#C6FF00" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
-                        <!-- ELO (Neon Lime) -->
                         <text x="92" y="49" fill="#C6FF00" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="35" letter-spacing="1.5">ELO</text>
-                        <!-- LINIC (White) -->
                         <text x="93" y="88" fill="#FFFFFF" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="35" letter-spacing="1.5">LINIC</text>
                     </svg>
                     <span class="brand-text">VELO CLINIC</span>
@@ -1747,9 +1691,8 @@
                 </nav>
             </div>
 
-            <!-- Public Right Controls: Cloud Sync Pill + Admin Pill -->
             <div class="topbar-actions">
-                <button type="button" id="cloud-status-btn" class="status-pill is-syncing" onclick="openCloudModal()" title="View Cloud Sync Status & Backup">
+                <button type="button" id="cloud-status-btn" class="status-pill is-syncing" onclick="loadFromCloud(false)" title="Click to sync with Cloud">
                     <span class="status-dot"></span>
                     <span id="cloud-status-label">Syncing...</span>
                 </button>
@@ -1767,7 +1710,7 @@
     </header>
 
     <!-- =====================================================================
-         SECOND STICKY HEADER: ADMIN CONTROLS (HIDDEN UNTIL UNLOCKED)
+         STICKY SECOND HEADER: ADMIN CONTROLS
          ===================================================================== -->
     <div id="admin-toolbar" class="admin-toolbar hidden" role="region" aria-label="Admin Controls">
         <div class="admin-toolbar-inner">
@@ -1815,46 +1758,36 @@
     <main id="top" class="container">
 
         <!-- =====================================================================
-             HERO SECTION (FAITHFUL TO VELO CLINIC FLYER)
+             HERO SECTION
              ===================================================================== -->
         <section class="hero">
-            <!-- Exact Interlocking Velo Clinic VC SVG Logo -->
             <div class="hero-logo-wrap">
                 <svg width="215" height="120" viewBox="0 0 210 118" fill="none" role="img" aria-label="Velo Clinic Logo">
-                    <!-- Subtle Hot-Magenta Top-Right Crescent Arc -->
                     <path d="M148 10 C176 16, 194 38, 198 64" stroke="#FF007F" stroke-width="3.6" stroke-linecap="round" />
-                    <!-- White Circular Open C (Directly beneath and overlapping lower half of lime V) -->
                     <path d="M89 87 A30 30 0 1 1 89 53" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" />
-                    <!-- Neon-Lime Tall Crisp V (Sharp bottom vertex sitting inside upper interior of white C) -->
                     <path d="M24 14 L56 76 L88 14" stroke="#C6FF00" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- ELO in Neon Lime -->
                     <text x="92" y="49" fill="#C6FF00" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="35" letter-spacing="1.5">ELO</text>
-                    <!-- LINIC in Crisp White -->
                     <text x="93" y="88" fill="#FFFFFF" font-family="Montserrat, Inter, sans-serif" font-weight="500" font-size="35" letter-spacing="1.5">LINIC</text>
                 </svg>
             </div>
 
-            <!-- — VELO CLINIC — -->
             <div class="hero-eyebrow">
                 <span class="eyebrow-bar"></span>
                 <span class="eyebrow-text">VELO CLINIC</span>
                 <span class="eyebrow-bar"></span>
             </div>
 
-            <!-- WINTER PARKRUN / LEAGUE 2027 -->
             <h1 class="hero-title">
                 WINTER PARKRUN<br />
                 LEAGUE <span class="year">2027</span>
             </h1>
 
-            <!-- Tapered Horizontal Hot-Magenta Swoosh Divider -->
             <div class="hero-swoosh">
                 <svg width="310" height="14" viewBox="0 0 310 14" fill="none" aria-hidden="true">
                     <path d="M4 10 Q155 0 306 10 Q155 5 4 10 Z" fill="#FF007F" />
                 </svg>
             </div>
 
-            <!-- Run • Volunteer • Support -->
             <div class="hero-pillars">
                 <span>Run</span>
                 <span class="pillar-dot"></span>
@@ -1863,7 +1796,6 @@
                 <span>Support</span>
             </div>
 
-            <!-- Compact Live Stat Pills -->
             <div class="stat-pills">
                 <div class="stat-pill">Fixtures: <strong id="stat-fixtures" class="accent-lime">0 / 6</strong></div>
                 <div class="stat-pill">Athletes: <strong id="stat-athletes">0</strong></div>
@@ -1873,7 +1805,7 @@
         </section>
 
         <!-- =====================================================================
-             CALENDAR SECTION (EXACT FLYER STYLE + PINGING NEXT FIXTURE)
+             CALENDAR SECTION
              ===================================================================== -->
         <section id="calendar" class="section" aria-label="2027 Parkrun Calendar">
             <div class="calendar-box">
@@ -1926,12 +1858,12 @@
                                 <th class="col-athlete">Athlete</th>
                                 <th>Benchmark</th>
                                 <th class="col-pts-mobile">League Pts</th>
-                                <th class="col-round">R1<span class="sub-date">9 Jan</span></th>
-                                <th class="col-round">R2<span class="sub-date">16 Jan</span></th>
-                                <th class="col-round">R3<span class="sub-date">30 Jan</span></th>
-                                <th class="col-round">R4<span class="sub-date">13 Feb</span></th>
-                                <th class="col-round">R5<span class="sub-date">6 Mar</span></th>
-                                <th class="col-round">R6<span class="sub-date">13 Mar</span></th>
+                                <th class="col-round">R1<span class="sub-date">9 Jan</span><span class="sub-date" id="th-sss-1">SSS 2.2</span></th>
+                                <th class="col-round">R2<span class="sub-date">16 Jan</span><span class="sub-date" id="th-sss-2">SSS 3.0</span></th>
+                                <th class="col-round">R3<span class="sub-date">30 Jan</span><span class="sub-date" id="th-sss-3">SSS 2.5</span></th>
+                                <th class="col-round">R4<span class="sub-date">13 Feb</span><span class="sub-date" id="th-sss-4">SSS 6.2</span></th>
+                                <th class="col-round">R5<span class="sub-date">6 Mar</span><span class="sub-date" id="th-sss-5">SSS 3.0</span></th>
+                                <th class="col-round">R6<span class="sub-date">13 Mar</span><span class="sub-date" id="th-sss-6">SSS 2.2</span></th>
                                 <th>Runs</th>
                                 <th class="col-pts-desktop">League Pts</th>
                             </tr>
@@ -1951,7 +1883,7 @@
         </section>
 
         <!-- =====================================================================
-             HOW IT WORKS SECTION
+             HOW IT WORKS SECTION (6 CARDS)
              ===================================================================== -->
         <section id="how-it-works" class="section" aria-label="How It Works">
             <div class="section-head">
@@ -1964,7 +1896,6 @@
             </div>
 
             <div class="rules-grid">
-                <!-- Card 1: Attendance Points -->
                 <div class="rule-card">
                     <h3 class="rule-card-title">1. Attendance Points</h3>
                     <ul class="rule-list">
@@ -1973,16 +1904,14 @@
                     </ul>
                 </div>
 
-                <!-- Card 2: Course-Adjusted Times & Benchmarks -->
                 <div class="rule-card">
-                    <h3 class="rule-card-title">2. Course-Adjusted Benchmarks</h3>
+                    <h3 class="rule-card-title">2. Course-Adjusted Times</h3>
                     <ul class="rule-list">
-                        <li>Every parkrun venue has a <strong>course difficulty multiplier</strong> to level the playing field across all 6 courses.</li>
-                        <li>Your <strong>starting benchmark</strong> is the faster of your <strong>first league run</strong> (course-adjusted) or your <strong>3-month pre-league 5K best</strong>.</li>
+                        <li>Every parkrun venue uses its <strong>RunBritain Standard Scratch Score (SSS)</strong> to convert raw finish times to an <strong>SSS 0.0</strong> scratch equivalent: <strong>Raw Time &divide; (1 + SSS/100)</strong>.</li>
+                        <li>Your <strong>starting benchmark</strong> is the faster of your <strong>first league run</strong> (SSS-adjusted) or your <strong>3-month pre-league 5K best</strong>.</li>
                     </ul>
                 </div>
 
-                <!-- Card 3: Season's Best Bonus -->
                 <div class="rule-card">
                     <h3 class="rule-card-title">3. Season's Best (+5 Pts)</h3>
                     <ul class="rule-list">
@@ -1991,16 +1920,14 @@
                     </ul>
                 </div>
 
-                <!-- Card 4: Biggest Improvement Bonus -->
                 <div class="rule-card">
-                    <h3 class="rule-card-title">4. Biggest Improvement (+10 Pts)</h3>
+                    <h3 class="rule-card-title">4. +10% Improvement (+10 Pts)</h3>
                     <ul class="rule-list">
-                        <li>At each round, the athlete achieving the <strong>largest percentage improvement</strong> over their benchmark earns an extra <strong>+10 point bonus</strong>.</li>
+                        <li>Achieve a <strong>10% or greater improvement</strong> over your current course-adjusted benchmark at any round to earn an extra <strong>+10 point bonus</strong>.</li>
                         <li>Rewards big breakthroughs regardless of finishing pace.</li>
                     </ul>
                 </div>
 
-                <!-- Card 5: Best 3 + Half 4th & Title Qualification -->
                 <div class="rule-card">
                     <h3 class="rule-card-title">5. Best 3 + Half 4th</h3>
                     <ul class="rule-list">
@@ -2009,9 +1936,8 @@
                     </ul>
                 </div>
 
-                <!-- Card 6: The Wicked Wango Card -->
                 <div class="rule-card is-wango">
-                    <h3 class="rule-card-title">🃏 The Wicked Wango Card</h3>
+                    <h3 class="rule-card-title">🃏 THE WICKED WANGO CARD</h3>
                     <ul class="rule-list">
                         <li>Attend <strong>all 6 out of 6</strong> winter fixtures (run, volunteer, or support) to unlock the <strong>Wicked Wango Card</strong>.</li>
                         <li>Automatically awards a <strong>+5 point bonus</strong> straight onto your final league total!</li>
@@ -2026,7 +1952,6 @@
          ===================================================================== -->
     <footer class="site-footer">
         <div class="footer-row">
-            <!-- Steaming Neon-Lime Coffee Cup SVG -->
             <svg class="footer-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M16 12C16 9 18 8 18 5"></path>
                 <path d="M23 12C23 9 25 8 25 5"></path>
@@ -2042,7 +1967,6 @@
                 <span class="footer-part">Coffee, cake &amp; banter encouraged</span>
             </p>
 
-            <!-- Neon-Lime Cake Slice SVG -->
             <svg class="footer-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 24L32 14L40 24V38H8V24Z"></path>
                 <line x1="8" y1="31" x2="40" y2="31"></line>
@@ -2068,7 +1992,7 @@
             </div>
             <form class="modal-body" onsubmit="handleAdminPinSubmit(event)">
                 <p style="font-size: 0.86rem; color: #CBD5E1;">
-                    Enter your Admin PIN (default <strong style="color: var(--lime); font-family: var(--font-mono);">2027</strong>) to log race results, manage athletes, and adjust course difficulty.
+                    Enter your Admin PIN (default <strong style="color: var(--lime); font-family: var(--font-mono);">2027</strong>) to log race results, manage athletes, and adjust course SSS ratings.
                 </p>
                 <div>
                     <label for="admin-pin-input" class="field-label">Admin PIN</label>
@@ -2152,7 +2076,7 @@
                     <label for="result-time-input" class="field-label">Finish Time (MM:SS)</label>
                     <input type="text" id="result-time-input" class="field-input is-mono" placeholder="e.g. 23:45" oninput="updateAdjustedPreview()" />
                     <div class="adj-preview">
-                        <span>Course-Adjusted (Difficulty <span id="preview-factor-label">1.00</span>)</span>
+                        <span>Scratch-Adjusted (<span id="preview-factor-label">SSS 2.2</span> &rarr; SSS 0.0)</span>
                         <strong id="preview-adj-time">&mdash;</strong>
                     </div>
                 </div>
@@ -2169,81 +2093,27 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 4: COURSE DIFFICULTY
+         MODAL 4: COURSE DIFFICULTY (RUNBRITAIN SSS)
          ===================================================================== -->
     <div id="course-factors-modal" class="modal-backdrop hidden">
         <div class="modal-card is-wide">
             <div class="modal-head">
-                <h3 class="modal-title">Course Difficulty</h3>
+                <h3 class="modal-title">Course Difficulty (SSS)</h3>
                 <button type="button" class="modal-close" onclick="closeModal('course-factors-modal')" aria-label="Close">&#10005;</button>
             </div>
             <form class="modal-body" onsubmit="handleCourseFactorsSubmit(event)">
                 <p style="font-size: 0.78rem; color: var(--text-muted);">
-                    Course-Adjusted Time = Raw Time &divide; Course Difficulty (0.80&ndash;1.30). Higher multipliers reward tougher or hillier courses.
+                    RunBritain SSS Formula: Scratch Time (SSS 0.0) = Raw Time &divide; (1 + SSS / 100). Higher SSS values credit tougher, hillier courses.
                 </p>
                 <div id="course-factors-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
                 <div class="modal-foot">
-                    <button type="button" class="btn btn-dark" onclick="resetDefaultFactors()">Reset Defaults</button>
+                    <button type="button" class="btn btn-dark" onclick="resetDefaultFactors()">Reset to RunBritain Defaults</button>
                     <div class="modal-foot-right">
                         <button type="button" class="btn btn-ghost" onclick="closeModal('course-factors-modal')">Cancel</button>
-                        <button type="submit" class="btn btn-lime">Save Difficulty</button>
+                        <button type="submit" class="btn btn-lime">Save SSS Ratings</button>
                     </div>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         MODAL 5: CLOUD SYNC DIAGNOSTICS & JSON BACKUP
-         ===================================================================== -->
-    <div id="cloud-modal" class="modal-backdrop hidden">
-        <div class="modal-card is-wide">
-            <div class="modal-head">
-                <h3 class="modal-title">Cloud Sync Diagnostics</h3>
-                <button type="button" class="modal-close" onclick="closeModal('cloud-modal')" aria-label="Close">&#10005;</button>
-            </div>
-            <div class="modal-body">
-                <div class="diag-box">
-                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-                        <div>
-                            <div id="diag-status-title" style="font-size: 0.9rem; font-weight: 800; color: var(--amber);">Syncing...</div>
-                            <div id="diag-status-detail" style="font-size: 0.76rem; color: var(--text-muted); margin-top: 2px;">Connecting to Firestore REST API...</div>
-                        </div>
-                        <button type="button" class="btn btn-lime-outline" onclick="fetchFromCloud(false)">Refresh Now</button>
-                    </div>
-
-                    <div class="diag-grid">
-                        <div>
-                            <div class="diag-label">Project ID</div>
-                            <div class="diag-val">velo-clinic-winter-league-2027</div>
-                        </div>
-                        <div>
-                            <div class="diag-label">Document</div>
-                            <div class="diag-val">leagues/velo-2027</div>
-                        </div>
-                        <div>
-                            <div class="diag-label">Latency</div>
-                            <div id="diag-latency" class="diag-val" style="color: var(--lime);">&mdash;</div>
-                        </div>
-                        <div>
-                            <div class="diag-label">Last Synced</div>
-                            <div id="diag-last-sync" class="diag-val">&mdash;</div>
-                        </div>
-                        <div style="grid-column: 1 / -1;">
-                            <div class="diag-label">Last Error</div>
-                            <div id="diag-last-error" class="diag-val" style="color: var(--text-muted);">None</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="modal-foot">
-                    <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                        <button type="button" class="btn btn-dark" onclick="exportLeagueJSON()">Export JSON</button>
-                        <button type="button" class="btn btn-dark" onclick="copyFirestoreRules()">Copy Firestore Rules</button>
-                    </div>
-                    <button type="button" class="btn btn-ghost" onclick="closeModal('cloud-modal')">Close</button>
-                </div>
-            </div>
         </div>
     </div>
 
@@ -2251,39 +2121,26 @@
     <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
     <!-- =====================================================================
-         APPLICATION LOGIC (VANILLA JS + FAST FIRESTORE REST API v1)
+         APPLICATION LOGIC (VANILLA JS + SIMPLE FIRESTORE REST API)
          ===================================================================== -->
     <script>
         (function () {
             'use strict';
 
-            // 1. FIREBASE FIRESTORE REST API v1 CONFIG
-            const PROJECT_ID = 'velo-clinic-winter-league-2027';
-            const API_KEY = 'AIzaSyBb3fR-mHLG4ZqUjOpkJ7Ybz4Ksd9xVEmc';
-            const DOC_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/leagues/velo-2027`;
-            const GET_URL = `${DOC_BASE}?key=${API_KEY}`;
-            const PATCH_URL = `${DOC_BASE}?updateMask.fieldPaths=dataJson&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=athleteCount&key=${API_KEY}`;
+            // 1. ULTRA-SIMPLE FIRESTORE REST API CONFIG (NO SDK, NEVER HANGS)
+            const FIRESTORE_URL = 'https://firestore.googleapis.com/v1/projects/velo-clinic-winter-league-2027/databases/(default)/documents/league/state';
+            const TIMEOUT_MS = 6000;
             const CACHE_KEY = 'velo_league_2027_cache';
             const ADMIN_SESSION_KEY = 'velo_league_2027_admin_unlocked';
-            const TIMEOUT_MS = 6000;
 
-            const FIRESTORE_RULES_SNIPPET = `rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /leagues/velo-2027 {
-      allow read, write: if true;
-    }
-  }
-}`;
-
-            // 2. EXACT 2027 CALENDAR (ZERO HARDCODED SAMPLE ATHLETES)
+            // 2. PRE-LOADED 2027 CALENDAR & RUNBRITAIN MEDIAN SSS RATINGS
             const DEFAULT_EVENTS = [
-                { id: 1, isoDate: '2027-01-09', date: '9 January', shortDate: '9 Jan', venue: 'Greenham Common', difficulty: 1.00, completed: false },
-                { id: 2, isoDate: '2027-01-16', date: '16 January', shortDate: '16 Jan', venue: 'Basingstoke', difficulty: 1.00, completed: false },
-                { id: 3, isoDate: '2027-01-30', date: '30 January', shortDate: '30 Jan', venue: 'Andover', difficulty: 1.00, completed: false },
-                { id: 4, isoDate: '2027-02-13', date: '13 February', shortDate: '13 Feb', venue: 'Church Mead, Amersham', difficulty: 1.00, completed: false },
-                { id: 5, isoDate: '2027-03-06', date: '6 March', shortDate: '6 Mar', venue: 'Dinton Pastures', difficulty: 1.00, completed: false },
-                { id: 6, isoDate: '2027-03-13', date: '13 March', shortDate: '13 Mar', venue: 'Higginson, Marlow', difficulty: 1.00, completed: false }
+                { id: 1, date: '9 January', shortDate: '9 Jan', venue: 'Greenham Common', sss: 2.2, completed: false },
+                { id: 2, date: '16 January', shortDate: '16 Jan', venue: 'Basingstoke', sss: 3.0, completed: false },
+                { id: 3, date: '30 January', shortDate: '30 Jan', venue: 'Andover', sss: 2.5, completed: false },
+                { id: 4, date: '13 February', shortDate: '13 Feb', venue: 'Church Mead, Amersham', sss: 6.2, completed: false },
+                { id: 5, date: '6 March', shortDate: '6 Mar', venue: 'Dinton Pastures', sss: 3.0, completed: false },
+                { id: 6, date: '13 March', shortDate: '13 Mar', venue: 'Higginson, Marlow', sss: 2.2, completed: false }
             ];
 
             function cloneDefaultEvents() {
@@ -2298,11 +2155,7 @@ service cloud.firestore {
             };
 
             function getSavedAdminSession() {
-                try {
-                    return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-                } catch (e) {
-                    return false;
-                }
+                try { return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; } catch (e) { return false; }
             }
 
             function setSavedAdminSession(val) {
@@ -2316,18 +2169,13 @@ service cloud.firestore {
                 isAdmin: getSavedAdminSession(),
                 searchQuery: '',
                 sortBy: 'standing',
-                displayMode: 'both', // 'both' | 'points' | 'times'
+                displayMode: 'both',
                 activityType: 'run',
-                cloudState: 'syncing', // 'connected' | 'syncing' | 'offline'
-                cloudTitle: 'Syncing...',
-                cloudDetail: 'Connecting to Firestore REST API...',
-                latencyMs: null,
-                lastSync: null,
-                lastError: '',
+                cloudState: 'syncing', // 'connected' | 'syncing' | 'local'
                 toastTimer: null
             };
 
-            // 4. UTILITIES
+            // 4. UTILITIES & RUNBRITAIN SSS MATH
             function escapeHtml(str) {
                 return String(str || '')
                     .replace(/&/g, '&amp;')
@@ -2342,7 +2190,18 @@ service cloud.firestore {
                 el.textContent = msg;
                 el.classList.remove('hidden');
                 if (ui.toastTimer) clearTimeout(ui.toastTimer);
-                ui.toastTimer = setTimeout(() => el.classList.add('hidden'), 3400);
+                ui.toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+            }
+
+            function formatSSS(val) {
+                const n = Number(val);
+                return isNaN(n) ? '0.0' : n.toFixed(1);
+            }
+
+            function calcRunBritainScratchSec(rawSec, sssVal) {
+                const sss = Number(sssVal);
+                const denom = 1 + ((isNaN(sss) ? 0 : sss) / 100);
+                return Math.round(rawSec / (denom > 0 ? denom : 1));
             }
 
             function parseTime(str) {
@@ -2375,20 +2234,18 @@ service cloud.firestore {
                 return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(rem)}` : `${mins}:${pad(rem)}`;
             }
 
-            // 5. EXACT SCORING ENGINE
-            // Course-adjusted time = rawTimeSeconds / courseDifficulty
+            // 5. SCORING ENGINE
             function computeStandings() {
                 const records = leagueData.athletes.map(ath => {
                     const preBest = parseTime(ath.preLeagueBest || '');
 
-                    // Find first completed league run's adjusted time
                     let firstRunAdj = null;
                     for (const ev of leagueData.events) {
                         const res = ath.results && ath.results[ev.id];
                         if (res && res.type === 'run') {
                             const rawSec = parseTime(res.time || '');
                             if (rawSec !== null) {
-                                firstRunAdj = rawSec / (ev.difficulty || 1.0);
+                                firstRunAdj = calcRunBritainScratchSec(rawSec, ev.sss);
                                 break;
                             }
                         }
@@ -2410,7 +2267,7 @@ service cloud.firestore {
                         attendedCount += 1;
                         const basePts = 10;
                         let sbBonus = 0;
-                        let pctImprovement = null;
+                        let impBonus = 0;
                         let rawSec = null;
                         let adjSec = null;
 
@@ -2418,11 +2275,14 @@ service cloud.firestore {
                             rawSec = parseTime(res.time || '');
                             if (rawSec !== null) {
                                 runCount += 1;
-                                adjSec = rawSec / (ev.difficulty || 1.0);
+                                adjSec = calcRunBritainScratchSec(rawSec, ev.sss);
 
-                                if (currentBest !== null && adjSec < currentBest - 0.0001) {
+                                if (currentBest !== null && adjSec < currentBest) {
                                     sbBonus = 5;
-                                    pctImprovement = ((currentBest - adjSec) / currentBest) * 100;
+                                    const pctImp = ((currentBest - adjSec) / currentBest) * 100;
+                                    if (pctImp >= 10) {
+                                        impBonus = 10;
+                                    }
                                     currentBest = adjSec;
                                 } else if (currentBest === null) {
                                     currentBest = adjSec;
@@ -2437,48 +2297,14 @@ service cloud.firestore {
                             adjSec,
                             basePts,
                             sbBonus,
-                            impBonus: 0,
-                            pctImprovement,
-                            roundPts: basePts + sbBonus,
+                            impBonus,
+                            roundPts: basePts + sbBonus + impBonus,
                             countMode: 'dropped'
                         };
                     });
 
-                    return {
-                        athlete: ath,
-                        startingBenchmark,
-                        rounds,
-                        runCount,
-                        attendedCount,
-                        titleEligible: runCount >= 3,
-                        wickedWangoBonus: attendedCount === 6 ? 5 : 0,
-                        leaguePts: 0
-                    };
-                });
-
-                // Award +10 pts per round to runner(s) achieving highest % improvement over prior benchmark/best
-                leagueData.events.forEach(ev => {
-                    let maxImp = 0;
-                    records.forEach(rec => {
-                        const r = rec.rounds[ev.id];
-                        if (r && r.pctImprovement !== null && r.pctImprovement > maxImp) {
-                            maxImp = r.pctImprovement;
-                        }
-                    });
-                    if (maxImp > 0) {
-                        records.forEach(rec => {
-                            const r = rec.rounds[ev.id];
-                            if (r && r.pctImprovement !== null && Math.abs(r.pctImprovement - maxImp) < 0.0001) {
-                                r.impBonus = 10;
-                                r.roundPts += 10;
-                            }
-                        });
-                    }
-                });
-
-                // Season total: Best 3 (100%) + 4th-best (50%) + Wicked Wango (+5)
-                records.forEach(rec => {
-                    const sortedRounds = Object.values(rec.rounds).sort((a, b) => {
+                    // Best 3 (100%) + 4th-best (50%) + dropped 5th/6th + Wicked Wango (+5 for 6/6)
+                    const sortedRounds = Object.values(rounds).sort((a, b) => {
                         if (b.roundPts !== a.roundPts) return b.roundPts - a.roundPts;
                         return a.eventId - b.eventId;
                     });
@@ -2496,10 +2322,21 @@ service cloud.firestore {
                         }
                     });
 
-                    rec.leaguePts = Math.round((sum + rec.wickedWangoBonus) * 10) / 10;
+                    const wickedWangoBonus = attendedCount === 6 ? 5 : 0;
+                    const leaguePts = Math.round((sum + wickedWangoBonus) * 10) / 10;
+
+                    return {
+                        athlete: ath,
+                        startingBenchmark,
+                        rounds,
+                        runCount,
+                        attendedCount,
+                        titleEligible: runCount >= 3,
+                        wickedWangoBonus,
+                        leaguePts
+                    };
                 });
 
-                // Official ranking order
                 records.sort((a, b) => {
                     if (a.titleEligible !== b.titleEligible) return a.titleEligible ? -1 : 1;
                     if (b.leaguePts !== a.leaguePts) return b.leaguePts - a.leaguePts;
@@ -2511,33 +2348,26 @@ service cloud.firestore {
                 return records;
             }
 
-            // 6. LOCAL CACHE & FIRESTORE REST PERSISTENCE ({ athletes, results, difficulties })
+            // 6. LOCAL STORAGE & ULTRA-SIMPLE FIRESTORE REST SYNC
             function buildPayload() {
-                const difficulties = {};
+                const sssRatings = {};
                 const completedEvents = {};
                 leagueData.events.forEach(ev => {
-                    difficulties[ev.id] = Number(ev.difficulty || 1.0);
+                    sssRatings[ev.id] = Number(ev.sss);
                     completedEvents[ev.id] = Boolean(ev.completed);
                 });
 
-                const resultsMap = {};
-                const athletesList = leagueData.athletes.map(a => {
-                    resultsMap[a.id] = a.results || {};
-                    return {
+                return {
+                    adminPin: leagueData.adminPin || '2027',
+                    sssRatings,
+                    completedEvents,
+                    athletes: leagueData.athletes.map(a => ({
                         id: String(a.id),
                         name: String(a.name),
                         parkrunId: String(a.parkrunId || '').toUpperCase(),
                         preLeagueBest: String(a.preLeagueBest || ''),
                         results: a.results || {}
-                    };
-                });
-
-                return {
-                    adminPin: leagueData.adminPin || '2027',
-                    difficulties,
-                    completedEvents,
-                    results: resultsMap,
-                    athletes: athletesList
+                    }))
                 };
             }
 
@@ -2547,68 +2377,36 @@ service cloud.firestore {
                     leagueData.adminPin = parsed.adminPin;
                 }
 
-                // Restore difficulties & completed states (supporting both new difficulties map & legacy events array)
                 leagueData.events = DEFAULT_EVENTS.map(defEv => {
-                    let diff = defEv.difficulty;
+                    let sss = defEv.sss;
                     let done = false;
 
-                    if (parsed.difficulties && typeof parsed.difficulties === 'object') {
-                        const rawDiff = Number(parsed.difficulties[defEv.id]);
-                        if (!isNaN(rawDiff) && rawDiff >= 0.8 && rawDiff <= 1.3) {
-                            diff = rawDiff;
-                        }
+                    if (parsed.sssRatings && parsed.sssRatings[defEv.id] !== undefined) {
+                        const v = Number(parsed.sssRatings[defEv.id]);
+                        if (!isNaN(v) && v >= -5.0 && v <= 15.0) sss = Math.round(v * 10) / 10;
                     }
-                    if (parsed.completedEvents && typeof parsed.completedEvents === 'object') {
+                    if (parsed.completedEvents && parsed.completedEvents[defEv.id] !== undefined) {
                         done = Boolean(parsed.completedEvents[defEv.id]);
                     }
-
                     if (Array.isArray(parsed.events)) {
-                        const match = parsed.events.find(e => Number(e.id) === defEv.id);
-                        if (match) {
-                            if (typeof match.difficulty === 'number' && match.difficulty >= 0.8 && match.difficulty <= 1.3) {
-                                diff = match.difficulty;
-                            } else if (typeof match.factor === 'number' && match.factor >= 0.8 && match.factor <= 1.3) {
-                                diff = match.factor;
-                            }
-                            if (typeof match.completed === 'boolean') {
-                                done = match.completed;
-                            }
+                        const m = parsed.events.find(e => Number(e.id) === defEv.id);
+                        if (m) {
+                            if (typeof m.sss === 'number' && m.sss >= -5.0 && m.sss <= 15.0) sss = Math.round(m.sss * 10) / 10;
+                            if (typeof m.completed === 'boolean') done = m.completed;
                         }
                     }
 
-                    return { ...defEv, difficulty: diff, completed: done };
+                    return { ...defEv, sss, completed: done };
                 });
 
                 if (Array.isArray(parsed.athletes)) {
-                    leagueData.athletes = parsed.athletes.map(a => {
-                        const athId = String(a.id || ('ath_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)));
-                        let preBest = typeof a.preLeagueBest === 'string' ? a.preLeagueBest : '';
-                        if (!preBest && typeof a.preLeagueBestSec === 'number' && a.preLeagueBestSec > 0) {
-                            preBest = formatTime(a.preLeagueBestSec);
-                        }
-
-                        const sourceResults = (parsed.results && parsed.results[athId]) || a.results || {};
-                        const normResults = {};
-                        if (sourceResults && typeof sourceResults === 'object') {
-                            Object.keys(sourceResults).forEach(k => {
-                                const r = sourceResults[k];
-                                if (!r) return;
-                                let timeStr = typeof r.time === 'string' ? r.time : '';
-                                if (!timeStr && typeof r.rawSec === 'number' && r.rawSec > 0) {
-                                    timeStr = formatTime(r.rawSec);
-                                }
-                                normResults[k] = { type: r.type || 'run', time: timeStr };
-                            });
-                        }
-
-                        return {
-                            id: athId,
-                            name: String(a.name || 'Unnamed Athlete'),
-                            parkrunId: String(a.parkrunId || '').toUpperCase(),
-                            preLeagueBest: preBest,
-                            results: normResults
-                        };
-                    });
+                    leagueData.athletes = parsed.athletes.map(a => ({
+                        id: String(a.id || ('ath_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+                        name: String(a.name || 'Unnamed Athlete'),
+                        parkrunId: String(a.parkrunId || '').toUpperCase(),
+                        preLeagueBest: String(a.preLeagueBest || ''),
+                        results: a.results && typeof a.results === 'object' ? a.results : {}
+                    }));
                 }
             }
 
@@ -2623,140 +2421,101 @@ service cloud.firestore {
                 } catch (e) {}
             }
 
-            function timedFetch(url, options) {
-                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                let timer = null;
-                const timeoutPromise = new Promise((_, reject) => {
-                    timer = setTimeout(() => {
-                        if (controller) { try { controller.abort(); } catch (e) {} }
-                        reject(new Error('Request timed out (6s)'));
-                    }, TIMEOUT_MS);
-                });
-                const opts = { ...(options || {}) };
-                if (controller) opts.signal = controller.signal;
-                return Promise.race([fetch(url, opts), timeoutPromise]).finally(() => {
-                    if (timer) clearTimeout(timer);
-                });
-            }
-
-            function setCloudStatus(state, title, detail, err) {
+            function setCloudState(state) {
                 ui.cloudState = state;
-                ui.cloudTitle = title;
-                ui.cloudDetail = detail;
-                ui.lastError = err || '';
-                renderCloudUI();
-            }
-
-            function fetchFromCloud(silent) {
-                if (!silent) {
-                    setCloudStatus('syncing', 'Syncing...', 'Fetching leagues/velo-2027 from Firestore...', '');
-                }
-                const t0 = performance.now();
-
-                timedFetch(GET_URL, { method: 'GET', cache: 'no-store' })
-                    .then(async res => {
-                        const ms = Math.round(performance.now() - t0);
-                        ui.latencyMs = ms;
-
-                        if (res.status === 200) {
-                            const doc = await res.json();
-                            const fields = doc && doc.fields ? doc.fields : {};
-                            if (fields.dataJson && typeof fields.dataJson.stringValue === 'string') {
-                                applyState(JSON.parse(fields.dataJson.stringValue));
-                            }
-                            saveLocalCache();
-                            ui.lastSync = new Date().toLocaleTimeString();
-                            setCloudStatus('connected', 'Cloud Sync', `Synced in ${ms}ms.`, '');
-                            renderAll();
-                            if (!silent) showToast(`Cloud Sync complete (${ms}ms)`);
-                            return;
-                        }
-
-                        const errBody = await res.json().catch(() => ({}));
-                        const errMsg = (errBody && errBody.error && errBody.error.message) ? errBody.error.message : `HTTP ${res.status}`;
-
-                        if (res.status === 404 && !errMsg.toLowerCase().includes('database (default) does not exist')) {
-                            ui.lastSync = new Date().toLocaleTimeString();
-                            setCloudStatus('connected', 'Cloud Sync', `Connected (${ms}ms). Ready for first Admin save.`, '');
-                            if (!silent) showToast(`Cloud Sync connected (${ms}ms)`);
-                            return;
-                        }
-
-                        setCloudStatus('offline', `Cloud Error (${res.status})`, errMsg, `HTTP ${res.status}: ${errMsg}`);
-                    })
-                    .catch(err => {
-                        const msg = err && err.message ? err.message : 'Network error';
-                        setCloudStatus('offline', 'Cloud Offline', 'Using local browser cache.', msg);
-                    });
-            }
-
-            function saveToCloud(notify) {
-                const payload = buildPayload();
-                saveLocalCache();
-                setCloudStatus('syncing', 'Syncing...', 'Saving to Firestore...', '');
-                const t0 = performance.now();
-
-                const body = JSON.stringify({
-                    fields: {
-                        dataJson: { stringValue: JSON.stringify(payload) },
-                        updatedAt: { stringValue: new Date().toISOString() },
-                        athleteCount: { integerValue: String(payload.athletes.length) }
-                    }
-                });
-
-                timedFetch(PATCH_URL, {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body
-                })
-                    .then(async res => {
-                        const ms = Math.round(performance.now() - t0);
-                        ui.latencyMs = ms;
-
-                        if (res.ok) {
-                            ui.lastSync = new Date().toLocaleTimeString();
-                            setCloudStatus('connected', 'Cloud Sync', `Saved & synced in ${ms}ms.`, '');
-                            if (notify) showToast(`Saved to Cloud (${ms}ms)`);
-                            return;
-                        }
-
-                        const errBody = await res.json().catch(() => ({}));
-                        const errMsg = (errBody && errBody.error && errBody.error.message) ? errBody.error.message : `HTTP ${res.status}`;
-                        setCloudStatus('offline', `Write Failed (${res.status})`, 'Saved locally in browser cache.', `HTTP ${res.status}: ${errMsg}`);
-                        showToast(`Cloud write failed (${res.status}) — saved locally`);
-                    })
-                    .catch(err => {
-                        const msg = err && err.message ? err.message : 'Network error';
-                        setCloudStatus('offline', 'Cloud Offline', 'Saved locally in browser cache.', msg);
-                        showToast(`Cloud offline — saved locally`);
-                    });
-            }
-
-            // 7. RENDERING
-            function renderCloudUI() {
                 const btn = document.getElementById('cloud-status-btn');
                 const label = document.getElementById('cloud-status-label');
-                btn.className = 'status-pill ' + (
-                    ui.cloudState === 'connected' ? 'is-connected' :
-                    ui.cloudState === 'offline' ? 'is-offline' : 'is-syncing'
-                );
-                label.textContent = ui.cloudState === 'connected' ? 'Cloud Sync'
-                    : ui.cloudState === 'offline' ? 'Cloud Offline' : 'Syncing...';
-
-                const diagTitle = document.getElementById('diag-status-title');
-                diagTitle.textContent = ui.cloudTitle;
-                diagTitle.style.color = ui.cloudState === 'connected' ? 'var(--lime)'
-                    : ui.cloudState === 'offline' ? 'var(--soft-pink)' : 'var(--amber)';
-
-                document.getElementById('diag-status-detail').textContent = ui.cloudDetail;
-                document.getElementById('diag-latency').textContent = ui.latencyMs !== null ? `${ui.latencyMs} ms` : '—';
-                document.getElementById('diag-last-sync').textContent = ui.lastSync || '—';
-
-                const errEl = document.getElementById('diag-last-error');
-                errEl.textContent = ui.lastError || 'None';
-                errEl.style.color = ui.lastError ? 'var(--soft-pink)' : 'var(--text-muted)';
+                if (state === 'connected') {
+                    btn.className = 'status-pill is-connected';
+                    label.textContent = 'Cloud Sync';
+                } else if (state === 'local') {
+                    btn.className = 'status-pill is-local';
+                    label.textContent = 'Local Mode';
+                } else {
+                    btn.className = 'status-pill is-syncing';
+                    label.textContent = 'Syncing...';
+                }
             }
 
+            async function loadFromCloud(silent) {
+                setCloudState('syncing');
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+                let finalState = 'local';
+
+                try {
+                    const res = await fetch(FIRESTORE_URL, {
+                        method: 'GET',
+                        cache: 'no-store',
+                        signal: controller.signal
+                    });
+
+                    if (res.status === 200) {
+                        const doc = await res.json();
+                        const rawJson = doc && doc.fields && doc.fields.dataJson && doc.fields.dataJson.stringValue;
+                        if (typeof rawJson === 'string') {
+                            applyState(JSON.parse(rawJson));
+                            saveLocalCache();
+                            renderAll();
+                        }
+                        finalState = 'connected';
+                        if (!silent) showToast('Cloud Sync complete');
+                    } else if (res.status === 404) {
+                        finalState = 'connected';
+                        if (!silent) showToast('Cloud Sync ready');
+                    } else {
+                        finalState = 'local';
+                        if (!silent) showToast('Cloud unavailable — using Local Mode');
+                    }
+                } catch (err) {
+                    finalState = 'local';
+                    if (!silent) showToast('Cloud timeout — using Local Mode');
+                } finally {
+                    clearTimeout(timer);
+                    setCloudState(finalState);
+                }
+            }
+
+            async function saveToCloud(notify) {
+                const payload = buildPayload();
+                saveLocalCache();
+                setCloudState('syncing');
+
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+                let finalState = 'local';
+
+                try {
+                    const res = await fetch(`${FIRESTORE_URL}?updateMask.fieldPaths=dataJson`, {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            fields: {
+                                dataJson: { stringValue: JSON.stringify(payload) }
+                            }
+                        }),
+                        signal: controller.signal
+                    });
+
+                    if (res.ok) {
+                        finalState = 'connected';
+                        if (notify) showToast('Saved to Cloud');
+                    } else {
+                        finalState = 'local';
+                        if (notify) showToast('Saved locally (Cloud unavailable)');
+                    }
+                } catch (err) {
+                    finalState = 'local';
+                    if (notify) showToast('Saved locally (Cloud offline)');
+                } finally {
+                    clearTimeout(timer);
+                    setCloudState(finalState);
+                }
+            }
+
+            window.loadFromCloud = loadFromCloud;
+
+            // 7. RENDERING
             function renderAdminUI() {
                 const toolbar = document.getElementById('admin-toolbar');
                 const btn = document.getElementById('admin-header-btn');
@@ -2816,7 +2575,7 @@ service cloud.firestore {
                                 <div>
                                     <div class="fixture-title">${escapeHtml(ev.date)} &ndash; ${escapeHtml(ev.venue)}</div>
                                     <div class="fixture-meta">
-                                        <span class="factor-chip">Difficulty ${ev.difficulty.toFixed(2)}</span>
+                                        <span class="factor-chip">SSS ${formatSSS(ev.sss)}</span>
                                         <span>${turnout} ${turnout === 1 ? 'attendee' : 'attendees'}</span>
                                     </div>
                                 </div>
@@ -2828,6 +2587,11 @@ service cloud.firestore {
             }
 
             function renderLeaderboard(standings) {
+                leagueData.events.forEach(ev => {
+                    const thSss = document.getElementById(`th-sss-${ev.id}`);
+                    if (thSss) thSss.textContent = `SSS ${formatSSS(ev.sss)}`;
+                });
+
                 const tbody = document.getElementById('leaderboard-body');
                 const q = ui.searchQuery.trim().toLowerCase();
 
@@ -2942,7 +2706,6 @@ service cloud.firestore {
             function renderAll() {
                 const standings = computeStandings();
                 renderAdminUI();
-                renderCloudUI();
                 renderStats(standings);
                 renderCalendar();
                 renderLeaderboard(standings);
@@ -2991,7 +2754,7 @@ service cloud.firestore {
                 ui.isAdmin = false;
                 setSavedAdminSession(false);
                 renderAll();
-                showToast('Admin mode locked');
+                showToast('Logged out of Admin');
             };
 
             window.toggleFixtureCompleted = function (eventId) {
@@ -3148,32 +2911,32 @@ service cloud.firestore {
             window.updateAdjustedPreview = function () {
                 const evId = Number(document.getElementById('result-event-select').value);
                 const ev = leagueData.events.find(e => e.id === evId);
-                const diff = ev ? (ev.difficulty || 1.0) : 1.0;
-                document.getElementById('preview-factor-label').textContent = diff.toFixed(2);
+                const sss = ev && ev.sss !== undefined ? Number(ev.sss) : 0;
+                document.getElementById('preview-factor-label').textContent = `SSS ${formatSSS(sss)}`;
                 const sec = parseTime(document.getElementById('result-time-input').value);
-                document.getElementById('preview-adj-time').textContent = sec !== null ? formatTime(sec / diff) : '—';
+                document.getElementById('preview-adj-time').textContent = sec !== null ? formatTime(calcRunBritainScratchSec(sec, sss)) : '—';
             };
 
             window.handleResultSubmit = function (e) {
                 e.preventDefault();
                 const athId = document.getElementById('result-athlete-select').value;
                 const evId = Number(document.getElementById('result-event-select').value);
+                const timeStr = document.getElementById('result-time-input').value.trim();
                 const errEl = document.getElementById('result-form-error');
-                const ath = leagueData.athletes.find(a => a.id === athId);
-                if (!ath) return;
 
-                let timeStr = '';
-                if (ui.activityType === 'run') {
-                    timeStr = document.getElementById('result-time-input').value.trim();
-                    if (parseTime(timeStr) === null) {
-                        errEl.textContent = 'Please enter a valid 5K finish time (e.g. 23:45).';
-                        errEl.classList.remove('hidden');
-                        return;
-                    }
+                if (ui.activityType === 'run' && parseTime(timeStr) === null) {
+                    errEl.textContent = 'Please enter a valid finish time in MM:SS format (e.g. 23:45).';
+                    errEl.classList.remove('hidden');
+                    return;
                 }
 
+                const ath = leagueData.athletes.find(a => a.id === athId);
+                if (!ath) return;
                 if (!ath.results) ath.results = {};
-                ath.results[evId] = { type: ui.activityType, time: timeStr };
+                ath.results[evId] = {
+                    type: ui.activityType,
+                    time: ui.activityType === 'run' ? timeStr : ''
+                };
 
                 closeModal('result-modal');
                 renderAll();
@@ -3184,34 +2947,67 @@ service cloud.firestore {
                 const athId = document.getElementById('result-athlete-select').value;
                 const evId = Number(document.getElementById('result-event-select').value);
                 const ath = leagueData.athletes.find(a => a.id === athId);
-                if (!ath || !ath.results || !ath.results[evId]) return;
-                delete ath.results[evId];
+                if (ath && ath.results) {
+                    delete ath.results[evId];
+                }
                 closeModal('result-modal');
                 renderAll();
                 saveToCloud(true);
             };
 
-            // Course Difficulty Modal
+            // Course Difficulty (RunBritain SSS) Modal
+            function buildSssPreviewText(sssVal) {
+                const baseSec = 1500; // 25:00 benchmark run
+                const adjSec = calcRunBritainScratchSec(baseSec, sssVal);
+                const delta = adjSec - baseSec;
+                const absDelta = Math.abs(delta);
+                const sign = delta < 0 ? '-' : delta > 0 ? '+' : '';
+                const deltaFmt = absDelta >= 60
+                    ? `${sign}${Math.floor(absDelta / 60)}:${String(absDelta % 60).padStart(2, '0')}`
+                    : `${sign}${absDelta}s`;
+                return `25:00 → ${formatTime(adjSec)} (${delta === 0 ? '0s' : deltaFmt})`;
+            }
+
+            window.updateSssRowPreview = function (eventId) {
+                const inp = document.getElementById('cf-val-' + eventId);
+                const prevEl = document.getElementById('cf-prev-' + eventId);
+                if (!inp || !prevEl) return;
+                const val = parseFloat(inp.value);
+                prevEl.textContent = !isNaN(val) ? buildSssPreviewText(val) : '—';
+            };
+
             window.openCourseFactorsModal = function () {
                 if (!ui.isAdmin) return;
                 const list = document.getElementById('course-factors-list');
-                list.innerHTML = leagueData.events.map(ev => `
-                    <div class="factor-row">
-                        <div class="factor-row-name"><span>R${ev.id}</span>${escapeHtml(ev.venue)}</div>
-                        <label class="factor-check">
-                            <input type="checkbox" id="cf-done-${ev.id}" ${ev.completed ? 'checked' : ''} />
-                            Completed
-                        </label>
-                        <input type="number" step="0.01" min="0.80" max="1.30" id="cf-val-${ev.id}" class="factor-num" value="${(ev.difficulty || 1.0).toFixed(2)}" required />
-                    </div>
-                `).join('');
+                list.innerHTML = leagueData.events.map(ev => {
+                    const sssVal = ev.sss !== undefined ? Number(ev.sss) : 0;
+                    return `
+                        <div class="factor-row">
+                            <div class="factor-row-name">
+                                <span>R${ev.id}</span>${escapeHtml(ev.venue)}
+                                <div style="font-size: 0.68rem; font-weight: 500; color: var(--text-dim); margin-top: 2px;">${escapeHtml(ev.shortDate)} &bull; <span id="cf-prev-${ev.id}" style="font-family: var(--font-mono); color: var(--lime);">${buildSssPreviewText(sssVal)}</span></div>
+                            </div>
+                            <label class="factor-check">
+                                <input type="checkbox" id="cf-done-${ev.id}" ${ev.completed ? 'checked' : ''} />
+                                Completed
+                            </label>
+                            <div style="display: inline-flex; align-items: center; gap: 6px;">
+                                <span style="font-size: 0.68rem; font-weight: 800; color: var(--text-muted);">SSS</span>
+                                <input type="number" step="0.1" min="-5.0" max="15.0" id="cf-val-${ev.id}" class="factor-num" value="${formatSSS(sssVal)}" oninput="updateSssRowPreview(${ev.id})" required />
+                            </div>
+                        </div>
+                    `;
+                }).join('');
                 openModal('course-factors-modal');
             };
 
             window.resetDefaultFactors = function () {
                 DEFAULT_EVENTS.forEach(ev => {
                     const inp = document.getElementById('cf-val-' + ev.id);
-                    if (inp) inp.value = ev.difficulty.toFixed(2);
+                    if (inp) {
+                        inp.value = formatSSS(ev.sss);
+                        window.updateSssRowPreview(ev.id);
+                    }
                 });
             };
 
@@ -3219,46 +3015,14 @@ service cloud.firestore {
                 e.preventDefault();
                 leagueData.events.forEach(ev => {
                     const val = parseFloat(document.getElementById('cf-val-' + ev.id).value);
-                    if (!isNaN(val) && val >= 0.8 && val <= 1.3) ev.difficulty = val;
+                    if (!isNaN(val) && val >= -5.0 && val <= 15.0) {
+                        ev.sss = Math.round(val * 10) / 10;
+                    }
                     ev.completed = Boolean(document.getElementById('cf-done-' + ev.id).checked);
                 });
                 closeModal('course-factors-modal');
                 renderAll();
                 saveToCloud(true);
-            };
-
-            // Cloud Sync Modal, Export JSON & Copy Rules
-            window.openCloudModal = function () {
-                renderCloudUI();
-                openModal('cloud-modal');
-            };
-            window.fetchFromCloud = fetchFromCloud;
-
-            window.exportLeagueJSON = function () {
-                const blob = new Blob([JSON.stringify(buildPayload(), null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'velo-clinic-parkrun-league-2027.json';
-                a.click();
-                URL.revokeObjectURL(url);
-                showToast('League JSON exported');
-            };
-
-            window.copyFirestoreRules = function () {
-                const ta = document.createElement('textarea');
-                ta.value = FIRESTORE_RULES_SNIPPET;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    showToast('Firestore Rules copied to clipboard');
-                } catch (e) {
-                    showToast('Could not copy rules');
-                }
-                document.body.removeChild(ta);
             };
 
             // 9. BOOT (INSTANT FIRST PAINT + BACKGROUND FIRESTORE SYNC)
@@ -3273,15 +3037,7 @@ service cloud.firestore {
 
             loadLocalCache();
             renderAll();
-            fetchFromCloud(true);
-
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') {
-                    const modals = ['admin-pin-modal', 'athlete-modal', 'result-modal', 'course-factors-modal', 'cloud-modal'];
-                    const anyOpen = modals.some(id => !document.getElementById(id).classList.contains('hidden'));
-                    if (!anyOpen) fetchFromCloud(true);
-                }
-            });
+            loadFromCloud(true);
         })();
     </script>
 </body>
